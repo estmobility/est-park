@@ -1,0 +1,7 @@
+area,ref,study_label,osm_way_id,road_class,centreline_m,from_lat,from_lon,to_lat,to_lon,width_tag,parking_rule_confirmed,legal_bays,live_vacancies,bookable_in_app,field_date,authorisation_ref,side_and_hours,vehicle_class,usable_sections_m,clear_width_m,observed_occupied,observed_free,observer_notes
+Dharampeth,D1,WHC north cross street,27210626,residential,1157,21.1430073,79.0563958,21.1421943,79.0674537,unknown,no,unknown,unknown,0,,,,,,,,,
+Dharampeth,D2,WHC south cross street,27211651,residential,753,21.1397323,79.0656289,21.1392152,79.0585039,unknown,no,unknown,unknown,0,,,,,,,,,
+Dharampeth,D3,WHC west link,93620643,residential,201,21.1434872,79.0591239,21.1431161,79.0610169,unknown,no,unknown,unknown,0,,,,,,,,,
+Sitabuldi,S1,Modi No. 1,28462031,residential,264,21.1417525,79.083455,21.1440116,79.0828696,unknown,no,unknown,unknown,0,,,,,,,,,
+Sitabuldi,S2,Modi No. 2,28462034,residential,259,21.1418011,79.0836025,21.1440754,79.0830913,unknown,no,unknown,unknown,0,,,,,,,,,
+Sitabuldi,S3,Modi No. 3,28462052,residential,251,21.1419952,79.0842251,21.1441888,79.0836556,unknown,no,unknown,unknown,0,,,,,,,,,

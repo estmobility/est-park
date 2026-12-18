@@ -1,0 +1,11 @@
+{
+  "url": "https://ovp.dresel.systems/api-as/interpreter",
+  "query": "[out:json][timeout:35];(way[building](21.1385,79.056,21.1460,79.065);way[landuse](21.1385,79.056,21.1460,79.065);way[leisure](21.1385,79.056,21.1460,79.065);way[railway](21.1385,79.056,21.1460,79.065);way[natural](21.1385,79.056,21.1460,79.065);nwr[name][amenity](21.1385,79.056,21.1460,79.065);nwr[name][shop](21.1385,79.056,21.1460,79.065);way[building](21.1400,79.0792,21.1464,79.0881);way[landuse](21.1400,79.0792,21.1464,79.0881);way[leisure](21.1400,79.0792,21.1464,79.0881);way[railway](21.1400,79.0792,21.1464,79.0881);way[natural](21.1400,79.0792,21.1464,79.0881);nwr[name][amenity](21.1400,79.0792,21.1464,79.0881);nwr[name][shop](21.1400,79.0792,21.1464,79.0881););out geom;",
+  "database": "2026-12-17T21:20:51Z",
+  "download": "2026-12-18T14:28:42.212Z",
+  "sha256": "734563d1225c5fe892fa15576859e12392ce755f7557b23824722303cf050e35",
+  "size": 587,
+  "license": "© OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright",
+  "localInputSHA256": "734563d1225c5fe892fa15576859e12392ce755f7557b23824722303cf050e35",
+  "publicGeometrySHA256": "988eece6d9f3397b315169b94bf12c2ea416e40ea21b4e8c720c820a23e076e5"
+}

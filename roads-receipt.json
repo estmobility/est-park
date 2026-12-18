@@ -1,0 +1,11 @@
+{
+  "url": "https://ovp.dresel.systems/api-as/interpreter",
+  "query": "[out:json][timeout:35];(way[highway](21.1325,79.052,21.151,79.067);nwr[amenity~\"^(parking|parking_entrance|parking_space|marketplace)$\"](21.1325,79.052,21.151,79.067);node[name~\"Modi|Variety|Laxmi|Shankar|Gokulpeth|Apna Bhandar|Sitabuldi|Dharampeth\",i](21.1325,79.052,21.151,79.067);way[highway](21.135,79.077,21.150,79.093);nwr[amenity~\"^(parking|parking_entrance|parking_space|marketplace)$\"](21.135,79.077,21.150,79.093);node[name~\"Modi|Variety|Laxmi|Shankar|Gokulpeth|Apna Bhandar|Sitabuldi|Dharampeth\",i](21.135,79.077,21.150,79.093););out geom;",
+  "database": "2026-12-17T21:20:51Z",
+  "download": "2026-12-18T13:33:49.369Z",
+  "sha256": "b02977fc5ebb9634c63ba8dcc5bf16d82d20a4e462e5a3282410d6661b386920",
+  "size": 816,
+  "license": "© OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright",
+  "localInputSHA256": "b02977fc5ebb9634c63ba8dcc5bf16d82d20a4e462e5a3282410d6661b386920",
+  "publicGeometrySHA256": "6251eed0f2acc50eb87031f0c3a0903d6a9c78ec8ec6aca6dc5cb8f72faf7e4c"
+}

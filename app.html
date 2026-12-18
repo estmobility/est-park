@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EST Park</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:600px;color:#152f26;background:#f6f6ef;font:15px/1.4 system-ui,sans-serif}header,.line,.group,nav{display:flex;align-items:center;justify-content:space-between}header{padding:12px 18px}header svg{width:67px;height:38px}header b{font-size:19px;padding-left:12px;margin-right:auto}small{display:block;color:#54695f;font-size:12px}.chip{color:#286544;background:#e0efd9;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:650}main{padding:0 16px 20px}h1{font:normal 31px/1.1 Georgia,serif;margin:6px 0 14px;letter-spacing:-1px}button,select{color:inherit;font:600 14px system-ui,sans-serif;padding:11px 8px;border:1px solid #d2dbd1;background:white;border-radius:12px;cursor:pointer;min-height:42px}.group{gap:7px}.group button{flex:1}.group .on,button.go{color:white;background:#163b2c;border-color:#163b2c}.row{display:grid;grid-template-columns:38% 1fr;gap:10px;margin:12px 0}label{font-size:12px;color:#485e54;min-width:0}select{display:block;width:100%;margin-top:4px;color:#182d25}section{background:white;border:1px solid #d7ddd2;border-radius:18px;overflow:hidden}canvas{display:block;width:100%;height:198px;background:#e6ecdf}.tray{padding:14px}h2{font-size:20px;letter-spacing:-.45px;line-height:1.2;margin:4px 0 7px}p{margin:7px 0 10px;font-size:14px}.line{gap:8px;flex-wrap:wrap}.go{width:100%;min-height:46px;margin-top:8px}.slots{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap}.slots span{flex:1;padding:7px 3px;background:#eff2ec;text-align:center;font-size:12px;border-radius:8px}.slots .yes{background:#dff2d4;color:#1b5c32}.slots strong{display:block}#info{margin-top:11px}#source{font-size:11px;margin-top:9px}nav{margin-top:9px;gap:6px}nav button{flex:1;font-size:13px}button:focus-visible{outline:3px solid #7bab46}#trip{margin:-4px 0 10px}.pill{color:#256d4a;font-weight:650;font-size:12px}#icon{font-size:22px;color:#32805d}#pass{background:#f1f7ec;padding:12px;border-radius:12px;border:1px dashed #aec5ae}#pass b{display:block;font-size:21px}.busy{color:#914e17}details{margin-top:13px;font-size:12px}summary{cursor:pointer;font-weight:600}details p{font-size:12px}button:disabled,select:disabled{opacity:.64;cursor:default}
+#guide,.ledger{background:#e4eddb;padding:14px;border-radius:16px;margin:12px 0;font-size:14px}#guide button,.ledger button{padding:10px;margin-top:6px;background:#244c35;color:white;border-radius:12px}.ledger button:disabled{opacity:.55}.ledger p,#guide p{margin:5px 0}.ledger strong{display:block}.ledger button{width:100%}#guide[hidden]{display:none}</style></head><body>
+<header>LOGO_HERE<b>Park</b><span class="chip">Offline demo</span></header><main>
+<h1>Park near the shops.</h1><div id="guide" aria-live="polite"></div>
+<div class="group"><button id="d" onclick="choose(0)">Dharampeth</button><button id="s" onclick="choose(1)">Sitabuldi</button></div>
+<div class="row"><label>Vehicle<select id="kind" onchange="choose(site)"><option value="0">Car</option><option value="1">Two-wheeler</option></select></label><label>Arrival from the study<select id="eta" onchange="reset()"></select></label></div>
+<div id="trip"><small id="dest"></small></div>
+<section><canvas id="map" aria-label="Illustrative lot and trial bay map"></canvas><div class="tray" id="card"></div></section>
+<div id="ledger" class="ledger"></div><small id="info">These are simulated trips. No real space is booked.</small><details><summary>About the parking study</summary><p>Choose a simulated arrival to see where a shopper following EST guidance could park. Each time comes from a recorded parking decision. The all-full example is a separate demonstration. We assume P1 and P2 have limited spaces and test three four-car rows and a ten-bike row outside the Modi lanes. All locations and availability are illustrative. Check-in and expiry actions fast-forward the demo clock. A reservation lasts until two minutes after arrival.</p></details>
+<small id="source">EST Park · Nagpur · Map data © OpenStreetMap contributors, ODbL · openstreetmap.org/copyright</small>
+</main><script>
+const data=DATA_HERE,$=id=>document.getElementById(id)
+let site=0,kind=0,options=[],state=0
+function hour(s){const m=(site?11:6)*60+Math.floor(s/60);return Math.floor(m/60)+':'+('0'+m%60).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2)+(site?' am':' pm')}
+function choose(i){site=i;kind=+$('kind').value;options=data[i].records[kind];$('eta').innerHTML=options.map(([v,t,id],j)=>'<option value="'+j+'">'+hour(t)+' · '+(v==='exit'?'Full':v)+'</option>').join('')+'<option value="-1">All full · demo</option>'
+ $('eta').value=String(options.findIndex(r=>r[0]===(kind?'B':'S1')))
+ $('dest').textContent=site?'Khamla → Modi No. 2 · Park outside the Modi lanes':'New Sneh Nagar → West High Court Road'
+ $('d').className=i?'':'on';$('s').className=i?'on':''
+ reset()}
+let tour=false,walk=false
+function reset(n=0){state=n;if(!n){walk=false;tour=false}paint()}
+function start(){if(state===1||state===2||walk)return;$('kind').value='0';choose(0);stepTo('side');tour=true;paint();$('card').scrollIntoView({block:'center'})}
+function guide(k,full){
+ const locked=state===1||state===2
+ const tips=['Both lots are full. Follow S1 on the map and tap Hold a space.','You have the last demo space. Tap Check in or test a missed arrival.','The hold has become a parked visit. Tap Simulate verified exit.','A missed check-in returns the space.','The exit event returns the space. Check the coordinator view below.']
+ $('guide').innerHTML=tour?'<b>Guided example · Dharampeth</b><p>'+tips[state]+'</p><button onclick="tour=false;paint()">End tour</button>':locked||walk?'Finish this visit to start a new tour.':'<b>First time here?</b><p>Try a car trip from New Sneh Nagar to the market.</p><button onclick="start()">Start the guided tour →</button>'
+ if(tour)$('card').insertAdjacentHTML('afterbegin','<p><b>Guide · </b>'+tips[state]+'</p>')
+ $('ledger').innerHTML=full?'<strong>Current demo status · full</strong>No holds or walk-ins available.':'<strong>'+k+' · '+(locked||walk?'0':'1')+' of 1 example space free</strong><p>Last-space exercise for this arrival. Changing the arrival resets the exercise.</p><details id="desk" '+(walk?'open':'')+'><summary>Coordinator view</summary><p>App · '+(state===1?'held':state===2?'parked':'none')+' (read only)<br>Without app · '+(walk?'parked':'none')+'</p>Check the daily sign and admit a walk-in only on arrival.<button '+(locked?'disabled':'')+' onclick="walk=!walk;paint();$(\'desk\').open=true">'+(walk?'Record walk-in exit':'Record walk-in arrival')+'</button></details>'
+ if(walk){$('card').innerHTML='<h2>'+k+' in use</h2><p>A walk-in took the last example space. Record their exit below.</p>';for(let a of ['d','s','kind','eta'])$(a).disabled=true}
+}
+
+function stepTo(k){let j=options.findIndex(r=>k==='side'?r[0]===(kind?'B':'S1'):r[0]===k);$('eta').value=String(j);reset()}
+function paint(){
+ const r=options[+$('eta').value]||['exit',0,'Full example',0], [k,t,id,stay]=r, full=k==='exit',held=state===1,locked=held||state===2,side=k[0]==='S'||k==='B'
+ for(let a of ['d','s','kind','eta'])$(a).disabled=locked
+ draw(k)
+ let name=full?'No suitable space':side?(kind?'Two-wheeler row B':'Side row '+k):k==='P1'?'Main lot P1':'Alternative lot P2'
+ let reason=full?'Both lots and suitable bays are full. Try a different arrival time before driving.':side?'Both lots are full. A removable '+(kind?'two-wheeler':'car')+' bay is available.':k==='P2'?'P1 is full. Go directly to the second lot.':'A space is available at the main lot.'
+ let keys=['P1','P2','Bays'],p=full?3:side?2:k==='P1'?0:1
+ let trail='<div class="slots">'+keys.map((v,i)=>'<span class="'+(p===i?'yes':'')+'"><strong>'+v+'</strong>'+(i<p?'Full':i===p?'Available':'—')+'</span>').join('')+'</div>'
+ let y='<div class="line"><span class="pill">'+(r[3]?'Arrival · '+hour(t):'All full · demo')+'</span><small>'+data[site].name+'</small></div>'
+ if(!state)y+='<h2>'+name+'</h2><p>'+reason+'</p>'+trail+(full?'':'<button class="go" id="hold" onclick="reset(1)">Hold a space at '+k+'</button>')+'<nav><button onclick="stepTo(\'P1\')">P1</button><button onclick="stepTo(\'P2\')">P2</button><button onclick="stepTo(\'side\')">Side bay</button><button onclick="stepTo(\'exit\')">Full</button></nav>'
+ else y+='<h2>'+['','Space held','Checked in','Hold expired','Space released'][state]+'</h2><div id="pass"><b>'+name+'</b>'+['','Check in by '+hour(t+120)+' · Demo hold','Demo stay · '+Math.round(stay/60)+' min','No check-in by '+hour(t+120)+'. The bay is available again.','Space returned to the pool. No coordinator action needed.'][state]+'</div>'+(held?'<button class="go" id="checkin" onclick="reset(2)">Check in</button><nav><button id="expire" onclick="reset(3)">Simulate no-show</button><button onclick="reset(4)">Cancel hold</button></nav>':state===2?'<button class="go" onclick="reset(4)">Simulate verified exit</button>':'<button class="go" onclick="reset()">Back to parking</button>')
+ $('card').innerHTML=y;guide(k,full)
+}
+function draw(k){
+ const c=$('map'),w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d'),d=data[site],scale=Math.min((w-52)/(site?455:310),(h-62)/(site?212:235))
+ c.width=w*2;c.height=h*2;g.scale(2,2)
+ const x=a=>w/2+(a+(site?4:128))*scale,y=a=>h/2-(a+(site?131:61))*scale
+ g.fillStyle='#e6eddf';g.fillRect(0,0,w,h)
+ function stroke(lines,ink,size){g.beginPath();for(let l of lines)l.forEach(([a,b],i)=>i?g.lineTo(x(a),y(b)):g.moveTo(x(a),y(b)));g.strokeStyle=ink;g.lineWidth=size;g.lineJoin='round';g.stroke()}
+ stroke(d.roads,'#d0dbcc',4);stroke(d.roads,'#fafbf5',2.4);stroke(d.main,'#b4c8b9',7);stroke(d.main,'#fffef8',5)
+ for(let key of ['P1','P2',...(kind?['B']:['S1','S2','S3'])]){
+ let [a,b]=d.pins[key],u=x(a),v=y(b),off=site?{P1:[2,-18],P2:[22,1],S1:[-25,0],S2:[-22,22],S3:[12,21],B:[4,-19]}:{P1:[22,-17],P2:[-18,-25],S1:[-12,-18],S2:[25,8],S3:[-10,21],B:[0,20]}
+ let m=Math.min(w-21,Math.max(21,u+off[key][0])),n=Math.min(h-22,Math.max(18,v+off[key][1]))
+ let color=key===k?'#16673b':key[0]==='P'?'#315174':'#5d7664'
+ g.beginPath();g.moveTo(u,v);g.lineTo(m,n);g.lineWidth=1.6;g.strokeStyle=color;g.stroke();g.fillStyle=color;g.beginPath();g.arc(u,v,3,0,7);g.fill()
+ if(key===k){g.fillStyle='#bbdd8e';g.beginPath();g.arc(m,n,19,0,7);g.fill()}
+ g.fillStyle=color;g.beginPath();g.arc(m,n,14,0,7);g.fill();g.fillStyle='white';g.textAlign='center';g.font='bold 12px sans-serif';g.fillText(key,m,n+4)
+ }
+ g.fillStyle='#47604e';g.font='bold 11px sans-serif';g.textAlign=site?'right':'left';g.fillText('Trial locations',site?w-9:9,16)
+}
+window.addEventListener('resize',paint);choose(0)
+</script></body></html>

@@ -1,0 +1,36 @@
+# EST Park · Nagpur
+
+**Can shoppers reach a space without blocking the market road?** We tested that question in two small SUMO networks. The maps show recorded traffic. The Android prototype lets you try a booking and see how someone without the app can still park.
+
+[Open the comparison](https://estmobility.in/park/) · [Android demo](https://estmobility.in/park/est-park.apk) · [Field guide](guide.pdf) · [Research log and video timestamps](RESEARCH.md) · [Reproduce the study](BUILD.md)
+
+## One market, two ways to park
+
+With the app, check the main lot (P1), the alternative (P2), then a suitable temporary row. Hold a space until two minutes after the expected arrival. Check in. A verified exit returns the space. With no app, follow removable signs and check in with a coordinator on arrival. Walk-ins have no advance hold. The app is an offline exercise. No sign, lot, inventory count or permission is live.
+
+## What happened in the model?
+
+Each arm has 186 shopping trips. Counts below are visits over the run. The same space can serve more than one shopper.
+
+|Market and local start|Designated parking|Of which trial rows|Stopped in traffic|Left without parking|Mean through time|Mean local through time|
+|---|---:|---:|---:|---:|---:|---:|
+|Dharampeth, 6 pm|119 → 157|0 → 26|14 → 3|53 → 26|200.8 → 157.0 s|188.3 → 188.6 s|
+|Sitabuldi, 11 am|135 → 180|0 → 21|20 → 6|31 → 0|220.4 → 174.6 s|193.4 → 230.0 s|
+
+**The trade-off matters.** At Sitabuldi the main-entry strategy took 401.4 seconds for local through traffic, the split approach 366.1 seconds and the west approach 230.0 seconds. The last still cost roughly 37 seconds against normal parking. The model excludes detours before network entry. In Dharampeth 26 shoppers still left without parking. Guidance, access and supply change together. The no-bays and other paired runs help test their contribution.
+
+### Dharampeth
+![Two recorded Dharampeth maps](Dharampeth.png)
+
+### Sitabuldi
+![Two recorded Sitabuldi maps](Sitabuldi.png)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Maps are EST renderings with simplified links, simulated vehicles and hypothetical inventory. See [OSM inputs and changes](RESEARCH.md). The [six-road review](street-review.pdf) and [feasibility paper](feasibility.pdf) predate the current runs. Their early scenarios explain why the study changed.
+
+## Evidence
+
+- [Primary runs](Four-scenarios.csv) and [34 simulation results](Sensitivity.csv) including adverse outcomes. [Audit counts](checks.json) and [run definitions](suite.py).
+- [Study methods](RESEARCH.md), [street checklist](Street-audit.csv), [vehicle assumptions](vehicle-mix.json) and [source register](sources.csv).
+- [Simulation](model.py), [replay builder](render.mjs), [page](index.html), [app](app.html), [activity](ParkActivity.java) and [checksums](SHA256SUMS.txt).
+
+**Scope.** These results test a parking policy under assumed demand and supply. No on-street trial, validated parking capacities, measured prediction accuracy or official approval is claimed. The six street references are inspection candidates only. Access checks, physical clearances and resident agreement come before a pilot.

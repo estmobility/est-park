@@ -1,0 +1,158 @@
+{
+  "reference": "Ordinary weekday without roadworks; proposed research-constrained class mix, not measured current OD demand",
+  "method": "Normalize each published mix to 100%; equal-weight source priors within each cluster, then equal-weight the three cluster priors for a transparent study-level starting mix. These weights are design assumptions, not observed trip proportions.",
+  "classOrder": [
+    "cars",
+    "twoWheelers",
+    "auto",
+    "bus",
+    "goods",
+    "slow"
+  ],
+  "labels": [
+    "Cars",
+    "Two-wheelers",
+    "Autos / e-rickshaws",
+    "Buses / minibuses",
+    "Goods vehicles",
+    "Cycles / other slow traffic"
+  ],
+  "percentages": [
+    23.978,
+    63.784,
+    5.375,
+    1.438,
+    2.247,
+    3.178
+  ],
+  "clusters": [
+    {
+      "cluster": "nag-0",
+      "label": "South",
+      "priors": [
+        {
+          "label": "Khamla Square",
+          "percent": [
+            24.675324675324678,
+            63.13686313686314,
+            5.594405594405595,
+            0.999000999000999,
+            2.2977022977022976,
+            3.296703296703297
+          ],
+          "basis": "CMP2025 table 2.20, 2024 daily observed mix, not peak-specific"
+        },
+        {
+          "label": "Ajni Road",
+          "percent": [
+            19.01901901901902,
+            71.07107107107106,
+            4.404404404404405,
+            0.10010010010010009,
+            1.4014014014014013,
+            4.0040040040040035
+          ],
+          "basis": "CMP2025 table 2.23, 2024 daily observed mix, not peak-specific"
+        },
+        {
+          "label": "Chhatrapati Square",
+          "percent": [
+            23.43683856669738,
+            64.03047884658483,
+            5.130854851963445,
+            1.7679723100674818,
+            3.0690505241664385,
+            2.564804900520431
+          ],
+          "basis": "IRASTE2024 table 4.6, 12 h aggregate; exact survey date unknown"
+        }
+      ],
+      "percent": [
+        22.377060753680357,
+        66.07947101817301,
+        5.043221616924481,
+        0.9556911363895271,
+        2.2560514077567126,
+        3.2885040670759103
+      ]
+    },
+    {
+      "cluster": "nag-10",
+      "label": "Core",
+      "priors": [
+        {
+          "label": "Humpyard Road",
+          "percent": [
+            12.599999999999998,
+            74.49999999999999,
+            4.699999999999999,
+            0.8999999999999999,
+            2.3999999999999995,
+            4.8999999999999995
+          ],
+          "basis": "CMP2025 table 2.23, 2024 daily observed mix, not peak-specific"
+        },
+        {
+          "label": "NEERI Point",
+          "percent": [
+            35.691078164096055,
+            56.686708742577586,
+            2.8569294543824926,
+            0.3137020577361168,
+            2.6664674907569927,
+            1.78511409045076
+          ],
+          "basis": "IRASTE2024 table 4.6, 12 h aggregate; exact survey date unknown"
+        }
+      ],
+      "percent": [
+        24.145539082048025,
+        65.59335437128878,
+        3.778464727191246,
+        0.6068510288680584,
+        2.533233745378496,
+        3.3425570452253797
+      ]
+    },
+    {
+      "cluster": "nag-11",
+      "label": "North",
+      "priors": [
+        {
+          "label": "Sitabuldi Chowk",
+          "percent": [
+            23.323323323323326,
+            60.06006006006007,
+            8.508508508508509,
+            2.602602602602603,
+            1.801801801801802,
+            3.703703703703704
+          ],
+          "basis": "CMP2025 table 2.20, 2024 daily observed mix, not peak-specific"
+        },
+        {
+          "label": "RBI Chowk",
+          "percent": [
+            27.500000000000004,
+            59.30000000000001,
+            6.1000000000000005,
+            2.9000000000000004,
+            2.1,
+            2.1
+          ],
+          "basis": "CMP2025 table 2.20, 2024 daily observed mix"
+        }
+      ],
+      "percent": [
+        25.411661661661665,
+        59.68003003003004,
+        7.304254254254255,
+        2.751301301301302,
+        1.950900900900901,
+        2.901851851851852
+      ]
+    }
+  ],
+  "subtypeRule": "Split goods and slow classes only after legal access/vehicle-model mapping; do not turn ambiguous others into measured motorcycles or ignore slow traffic. Published PCU totals are not physical vehicles.",
+  "sensitivity": "Use the cluster priors and source range as class-mix alternatives; do not infer 2026 growth or exact current counts from a date alone."
+}

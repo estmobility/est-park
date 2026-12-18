@@ -1,0 +1,280 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EST Park · Parking playground</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--bg:#efefe7;--ink:#1c2c24;--paper:#fff;--tint:#f8f8f2;--line:#dcded5;--muted:#53645b;--green:#196843;--pale:#e4f1db;--chip:#203229;--chiptext:white;--orange:#9b4918;--peach:#fff0df;background:var(--bg);color:var(--ink);font:15px/1.42 'Segoe UI',system-ui,Arial,sans-serif}
+body.night{--bg:#14211a;--ink:#f1f4e8;--paper:#202e27;--tint:#27392f;--line:#3d5144;--muted:#c7d1c5;--green:#a4dcaa;--pale:#2e4731;--chip:#c2ecac;--chiptext:#233727;--orange:#ffd792;--peach:#513820}
+button,select,input{font:inherit;cursor:pointer;accent-color:#257448}button,select{padding:9px 14px;font-size:14px;font-weight:600;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px}button:hover,select:hover{border-color:var(--green)}button:focus-visible,summary:focus-visible{outline:3px solid #88ad51}button:active{transform:translateY(1px)}
+button.dark,button.active,.call{background:var(--chip);color:var(--chiptext);border-color:var(--chip)}.round{border-radius:32px}.row,.spread,header,.buttons,.legend,.play,.choice,.brand{display:flex;align-items:center;gap:12px}.spread,header{justify-content:space-between}.brand{gap:10px;font-size:19px;letter-spacing:-.45px;font-weight:640}.brand svg{display:block;width:74px;height:42px;margin:0 -6px 0 -10px}.night .brand svg{filter:invert(1)}.brand span{border-left:1px solid var(--line);padding-left:13px}.top{background:var(--tint);border-bottom:1px solid var(--line)}header,main{width:min(1190px,94%);margin:auto}header{height:65px}.place{font-size:13px;color:var(--muted);margin-left:8px;font-weight:400}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.55vw,51px);font-weight:490;letter-spacing:-2px;line-height:1.1}h1 em{font-family:Georgia,'Times New Roman',serif;font-weight:400}h2{font-size:22px;font-weight:650;letter-spacing:-.7px}h3{font-size:17px;line-height:1.3}p,small{color:var(--muted)}small{font-size:13px;display:block}.intro{padding:23px 0 18px;flex-wrap:wrap;gap:16px}.intro p{margin-top:6px}.choice{gap:4px;background:var(--tint);padding:4px;border:1px solid var(--line);border-radius:13px}.choice button{text-align:left;min-width:158px;padding:9px 16px;background:none;border-color:transparent}.choice button.active{background:var(--chip)}.choice span{display:block;font-size:12px;opacity:.87;margin-bottom:2px;font-weight:480}.board,.card{border:1px solid var(--line);background:var(--paper);border-radius:16px}.board{box-shadow:0 5px 28px #1a361009;overflow:hidden}.route{padding:13px 18px;gap:10px;flex-wrap:wrap}.route b{font-size:15px}.route small{margin-top:3px}.roadtools{gap:5px}.roadtools button{padding:5px 11px;min-height:34px}.tag,.eyebrow{font-size:11px;color:var(--green);letter-spacing:1.35px;text-transform:uppercase;font-weight:750}.tag{border-radius:20px;padding:5px 10px;background:var(--pale);letter-spacing:.55px}.maps{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}.half{min-width:0}.half:first-child{border-right:2px solid var(--paper)}.maphead{background:var(--tint);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:5px}.maphead strong{font-size:18px;letter-spacing:-.3px}.maphead b{color:var(--orange);font-size:13px}.half:last-child .maphead b{color:var(--green)}.map{position:relative;overflow:hidden;touch-action:none;cursor:grab;height:clamp(340px,30vw,432px)}.map:active{cursor:grabbing}canvas{width:100%;height:100%;display:block}.count{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 16px;font-size:13px}.count b{font-variant-numeric:tabular-nums}.play{padding:10px 17px;gap:14px}.play input{flex:1;min-width:1px;width:40px}.play select{padding:5px 7px;font-size:13px}.play button{border-radius:50%;width:36px;height:36px;padding:0;display:grid;place-items:center}.play button svg{width:16px;height:16px;fill:currentColor}.play span{font-variant-numeric:tabular-nums;font-size:13px}.legend{padding:10px 18px;background:var(--tint);border-top:1px solid var(--line);gap:16px;font-size:12px;flex-wrap:wrap}.legend i{display:inline-block;border:1px solid #294335;width:12px;height:7px;border-radius:2px;margin-right:5px}.attrib{margin-left:auto;color:var(--muted);font-size:11px}.results{margin:14px 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr 1fr 1fr;padding:17px 0}.results>div{padding:0 20px}.results>div+div{border-left:1px solid var(--line)}.big{font-size:clamp(23px,2.1vw,31px);letter-spacing:-1px;font-weight:650;line-height:1.3}.better{color:var(--green)}.slower{color:var(--orange)}.results small{margin-top:3px}.results b{display:block;font-size:14px}.more{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}.card{padding:19px}.stack{display:grid;align-content:start;gap:14px}.tight{display:grid;gap:9px}.note,.alert{padding:13px;background:var(--pale);border-radius:10px;font-size:14px}.alert{background:var(--peach);color:var(--orange)}.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prices>div{background:var(--tint);border-radius:12px;padding:12px}.prices b{display:block;font-size:22px}.prices>div.preferred{background:var(--pale)}.line{border-left:2px solid var(--line);margin-left:6px;padding:0 15px}.line>div{position:relative;margin-bottom:10px}.line>div:before{content:'';display:block;position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--green)}.line b{font-size:14px}.line small{margin-top:3px}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{flex:1}.call{width:100%;padding:13px}details p{margin:9px 0;font-size:14px}summary{cursor:pointer;font-weight:600}footer{text-align:center;font-size:13px;color:var(--muted);padding:24px}.spot{position:relative;z-index:13;box-shadow:0 0 0 3px #bcde91,0 0 0 9999px #102b23a8;border-radius:9px;background:var(--paper);pointer-events:none}.touring .board{overflow:visible}.guide{position:fixed;z-index:20;max-width:min(356px,94vw);padding:20px;background:var(--paper);border-radius:18px;box-shadow:0 14px 60px #142b222e;display:grid;gap:11px}.guide[hidden]{display:none}.guide h2{font-size:21px}.guide button{border-radius:24px}.guide .spread:first-child button{padding:0;border:0}.guide p{font-size:14px}.guide .next{background:#197649;color:white;border:0;padding:10px 20px}.guide .dots{display:flex;gap:3px}.dots i{border-radius:5px;background:var(--line);width:17px;height:4px}.dots .done{background:#1c844d}
+@media(max-width:860px){.intro{padding:18px 0 13px;display:grid;gap:12px}.choice button{flex:1;min-width:0}.maphead{display:grid;gap:2px}.maphead strong{font-size:16px}.count{gap:3px;flex-wrap:wrap;font-size:12px}.map{height:335px}.results>div{padding:0 12px}.intro p{font-size:14px}.results small{font-size:12px}.more{grid-template-columns:1fr}.attrib{margin:0}.maphead,.count{padding:9px}.place{display:none}.buttons{gap:6px}.results b{font-size:13px}}
+@media(max-width:570px){main,header{width:96%}.brand svg{width:59px;margin-right:-8px}.brand span{font-size:16px;padding-left:9px}header{height:54px;padding:0 5px}.buttons button{font-size:12px;padding:8px 11px}.intro{padding:15px 5px 10px;gap:10px}.choice{width:100%;gap:2px}.choice button{padding:7px 6px;font-size:13px}.choice span{font-size:11px}.route{padding:10px;display:grid;gap:7px}.route b{font-size:13px}.route small{font-size:11px}.roadtools{gap:5px}.roadtools button{font-size:12px;padding:4px 10px;min-height:31px}.maphead{min-height:62px;align-content:center;padding:6px 8px}.maphead b,.count{font-size:11px}.maphead strong{font-size:14px}.map{height:265px;touch-action:pan-y}.count{display:grid;padding:6px 8px}.play{gap:7px;padding:8px}.play button{width:31px;height:31px}.play span,.play select{font-size:11px}.play select{padding:5px}.legend{gap:5px 10px;font-size:11px;padding:8px}.legend i{width:10px;margin-right:3px}.attrib{font-size:10px}.results{margin:10px 0;padding:12px 0;grid-template-columns:1fr 1fr}.results>div{padding:0 10px}.results>div:nth-child(3){grid-column:1/3;border:0;border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.results>div:nth-child(3) .big{display:inline-block;font-size:16px;margin-right:7px}.results small{font-size:11px}.big{font-size:20px}.results b{font-size:12px}.card{padding:14px}.prices b{font-size:20px}.prices small{font-size:12px}h1{font-size:31px;letter-spacing:-1.4px}.intro p{font-size:13px}.guide{padding:15px}.more{margin-top:10px}.tag{font-size:10px}}
+.tester{grid-template-columns:1fr 2fr;align-items:center}.take{margin-top:0}
+#ledger{padding:20px;margin:14px 0}.bar{display:flex;overflow:hidden;height:16px;border-radius:6px;margin:5px 0 14px}.bar i{height:100%}
+#ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}#ledger td,#ledger th{padding:7px;text-align:right;border-bottom:1px solid var(--line)}#ledger tr>:first-child{text-align:left}#ledger i.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+#ledger h2{margin:4px 0 12px}.rowBay{display:flex;gap:3px;align-items:center;max-width:125px}.rowBay i{width:15px;height:10px;border:1px solid #0a8682;border-radius:2px}.rowBay .occupied{background:#0c938b}
+.bayrow{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--tint);padding:7px 13px;font-size:12px}.bayrow b,#baybtn{color:var(--green)}
+#baybtn{background:var(--pale)}#homeMode{font-size:14px}.roadtools{flex-wrap:wrap}#ledger small{margin:9px 0}.count{gap:4px}.count span{font-size:12px}.intro p{max-width:630px}#baytrace{color:var(--green)}
+@media(max-width:820px){.tester{grid-template-columns:1fr}.bayrow{display:grid;padding:8px}.rowBay{width:100%}.count span{font-size:11px}.roadtools button{font-size:12px;padding:5px 8px}#ledger{padding:12px}#ledger th,#ledger td{font-size:12px;padding:6px 3px}.maphead strong{font-size:14px}.maphead b{font-size:11px}.maphead{padding:8px}.count{padding:6px 8px}.rowBay i{width:7px}.rowBay{gap:2px}}
+body.night{background:#192823;font-family:'Segoe UI',sans-serif}.board{margin:0;width:100%;border-radius:14px}.board .route{gap:8px;flex-wrap:wrap}a{color:inherit}body{overflow:hidden}#zones,#runstate:not([hidden]),#story:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}#zones button.active{background:#b8dda7;color:#172d1e}#storytext{flex:1;min-width:165px}#zones small{margin-left:auto}</style></head><body class="night"><section class="board">
+<div class="spread route"><div><b id="journey"></b><small id="numbers"></small></div><div class="row roadtools"><button id="trace" class="tracebtn" onclick="traceCar()">Follow to P2</button><button id="baybtn" onclick="showBay()">Find side bays</button><button id="baytrace" onclick="followBay()">Follow a car to a bay</button><button onclick="zoomBy(1.35)" aria-label="Zoom in">＋</button><button onclick="zoomBy(1/1.35)" aria-label="Zoom out">−</button><button onclick="home()">Reset map</button><button id="labels" onclick="labelSwitch()">Hide names</button></div></div>
+<div id="story" hidden><b>Same shopper</b><span id="storytext"></span><button onclick="traceCar(true)">Restart</button></div><div id="runstate" hidden><b id="notice"></b><button onclick="parent.postMessage({endTest:true},location.origin)">End test</button></div><div class="maps" id="maps">
+<div class="half" id="normal"><div class="maphead"><strong>Normal parking</strong><b id="num0"></b></div><div class="map"><canvas id="map0" aria-label="Normal parking, SUMO replay"></canvas></div><div class="bayrow" id="bay0"></div><div class="count" id="c0"></div></div>
+<div class="half" id="est"><div class="maphead"><strong>EST Park</strong><b id="num1"></b></div><div class="map"><canvas id="map1" aria-label="Coordinated parking, SUMO replay"></canvas></div><div class="bayrow" id="bay1"></div><div class="count" id="c1"></div></div>
+</div>
+<div id="zones"><b>EST trial rows</b><button onclick="showBay(0)">S1 · 4 cars</button><button onclick="showBay(1)">S2 · 4 cars</button><button onclick="showBay(2)">S3 · 4 cars</button><button onclick="showBay(3)">B · 10 bikes</button><small>Choose a row to zoom in</small></div><div class="play" id="play"><button id="pause" onclick="play()" aria-label="Pause"></button><span id="at"></span><input type="range" min="0" max="870" step="1" id="seek" aria-label="Shared replay time" oninput="scrub()"><select id="speed" aria-label="Replay speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option></select></div>
+<div class="legend"><span><i style="background:#41be69"></i>Moving</span><span><i style="background:#e35d53"></i>Stopped</span><span><i style="background:#ffa629"></i>Parked in lane</span><span><i style="background:#174f88"></i>P1 / P2 · Lots</span><span><i style="background:#047f7e"></i>S1–S3 · Car bays</span><span><i style="background:#654582"></i>B · Bikes</span><span class="attrib">Recorded SUMO · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></span></div>
+</section>
+<script>const cases=DATAHERE,results=ROWSHERE,$=id=>document.getElementById(id)
+let zoneIndex=0;const zoneIds=['S1','S2','S3','B'];let focusBay=false,trackingBay=false;let tracing=false,beforeTrace,closing=false,site=0,playing=true,time=530,last=performance.now(),zoom=1,pan=[0,0],names=true,night=true,booking=0,step=-1,scene=[],previous=-1
+function unpack(r){
+ if(r.binary)return
+ const raw=atob(r.tracks),bytes=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+ delete r.tracks
+ const v=r.binary=new DataView(bytes.buffer)
+ r.offset=[]; r.cache=new Map()
+ for(let p=0;p<v.byteLength;p+=2+v.getUint16(p,true)*8)r.offset.push(p)
+}
+function frame(r,i){
+ if(r.cache.has(i))return r.cache.get(i)
+ let v=r.binary,p=r.offset[i],n=v.getUint16(p,true),map=new Map();p+=2
+ for(let j=0;j<n;j++,p+=8){
+  let id=v.getUint16(p,true),bits=v.getUint16(p+6,true)
+  map.set(id,[v.getInt16(p+2,true)/10,v.getInt16(p+4,true)/10,(bits&511)*Math.PI/180,(bits>>9)&7,bits>>12])
+ }
+ if(r.cache.size>3)r.cache.delete(r.cache.keys().next().value)
+ r.cache.set(i,map);return map
+}
+function current(){return cases[closing?2:site]}
+function makeMap(n){
+const d=current(),c=$('map'+n),w=c.clientWidth,h=c.clientHeight,mob=w<280,ratio=Math.min(3,Math.max(2,devicePixelRatio||1)),cache=document.createElement('canvas')
+cache.width=c.width=Math.round(w*ratio);cache.height=c.height=Math.round(h*ratio)
+const g=cache.getContext('2d');g.scale(ratio,ratio)
+const scale=Math.max(w/990,h/758,Math.min(w/(site?685:650),h/(site?595:672)))*zoom
+const bound=(val,ex)=>Math.min(ex,Math.max(-ex,val))
+const ox=bound((site?0:-57)-pan[0]/scale,548-w/2/scale),oy=bound((site?-36:-15)+pan[1]/scale,410-h/2/scale)
+const X=x=>w*.5+(x-ox)*scale,Y=y=>h*.5-(y-oy)*scale
+const fg=night?'#e2eade':'#455e4e',bg=night?'#20372c':'#edf1e6'
+const line=(p,color,width,fill=false)=>{g.beginPath();p.forEach(([x,y],j)=>j?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.lineWidth=width;if(fill){g.fillStyle=color;g.fill()}else{g.strokeStyle=color;g.stroke()}}
+g.lineCap='round';g.lineJoin='round';g.fillStyle=bg;g.fillRect(0,0,w,h)
+for(let [t,p] of d.features)if(t===1)line(p,night?'#254734':'#cfe4c3',1,true)
+for(let [t,p] of d.features)if(!t){line(p,night?'#304537':'#dce2d4',1,true);line(p,night?'#405344':'#ced6c6',.6)}
+for(let pass of [0,1])for(let [t,p] of d.roads){
+ let size=Math.max(1.5,[4,6,8][t]*scale);line(p,pass?(night?'#526759':'#fffff9'):(night?'#203629':'#c4cdbb'),size+(pass?0:1.4))
+}
+for(let [t,p] of d.features)if(t===2){g.setLineDash([5,4]);line(p,'#a2a19b',1.7);g.setLineDash([])}
+let L=d.lanes,paths=Object.entries(L),asphalt=night?'#4a6158':'#fffefb'
+const laneWidth=Math.max(mob?2.75:4.2,scale*4.2)
+for(let border of [1,0])for(let [id,p] of paths){
+ line(p,border?(night?'#889a90':'#95a79a'):asphalt,laneWidth+(border?1.45:.18))
+}
+g.setLineDash([3,5])
+for(let k of ['in','market','turn','out','revIn','revMarket','revOut','reverse']){
+ if(!L[k+'_1'])continue
+ let p=L[k+'_0'],q=L[k+'_1']
+ if(p.length===q.length)line(p.map(([x,y],i)=>[(x+q[i][0])/2,(y+q[i][1])/2]),night?'#a3b0a3':'#b7c3ba',.65)
+}
+g.setLineDash([])
+function arrow(k){
+ let p=L[k+'_0'],i=0;for(let j=0;j<p.length-1;j++)if(Math.hypot(p[j+1][0]-p[j][0],p[j+1][1]-p[j][1])>Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]))i=j
+ let [x,y]=p[i],[u,v]=p[i+1]
+ g.save();g.translate(X(.45*x+.55*u),Y(.45*y+.55*v));g.rotate(Math.atan2(y-v,u-x));g.fillStyle=night?'#a6beb2':'#7a8981';g.beginPath();g.moveTo(4,0);g.lineTo(-3,-2);g.lineTo(-1,0);g.lineTo(-3,2);g.fill();g.restore()
+}
+for(let k of site?['revMarket','in','side','back','return','westIn','eastOut']:['reverse','in','out','side','back','return','westIn','northIn','linkIn','eastOut'])arrow(k)
+let tag=(x,y,s,size=12,col=fg,rot=0)=>{
+ g.save();g.translate(X(x),Y(y));g.rotate(rot);g.font='600 '+size+'px "Segoe UI",Arial';g.textAlign='center';g.textBaseline='middle';g.lineWidth=3;g.strokeStyle=bg;g.strokeText(s,0,0);g.fillStyle=col;g.fillText(s,0,0);g.restore()
+}
+let marker=(x,y,s)=>{let a=X(x),b=Y(y);g.beginPath();g.arc(a,b,3,0,Math.PI*2);g.fillStyle=fg;g.fill();tag(x,y-17/scale,s,11)}
+if(names){
+ if(!site){
+  tag(145,-44,mob?'WHC Rd':'West High Court Road',mob?9:12,fg,-1.35)
+  if(!mob){tag(-273,-105,'Dharampeth',13);tag(-40,-234,'Shankar Nagar ↓',11);marker(202,177,'Trikoni Park');tag(-8,217,'Canal Road',11,fg,-.13);tag(138,-187,'Laxmi Bhavan Sq',10)}
+ }else{
+  tag(-42,136,mob?'Main Rd':'Sitabuldi Main Road',mob?9:12,fg,-.29)
+  tag(-5,-104,'Modi No. 2',mob?9:12,fg,-1.39)
+  if(!mob){tag(62,-96,'Modi No. 3',10,fg,-1.38);tag(-207,90,'Sitabuldi',15);tag(-251,-29,'Variety Sq',11);tag(207,-151,'Pandit Malviya Rd',11,fg,-.31)}
+ }
+}
+g.fillStyle=fg;g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('N',w-19,17);g.beginPath();g.moveTo(w-19,21);g.lineTo(w-24,35);g.lineTo(w-19,32);g.lineTo(w-14,35);g.fill()
+let unit=(scale>1.4?25:50)
+g.fillRect(10,h-12,unit*scale,2);g.font='11px sans-serif';g.textAlign='left';g.fillText(unit+' m',10,h-16)
+let target=c.getContext('2d');target.scale(ratio,ratio)
+return {cache,w,h,X,Y,scale,mob,g:target}
+}
+function rect(g,x,y,w,h,r,color){
+ g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fillStyle=color;g.fill()
+}
+function vehicle(g,x,y,angle,w,h,col,ink){
+ g.save();g.translate(x,y);g.rotate(angle)
+ rect(g,-w/2-.8,-h/2-.8,w+1.6,h+1.6,Math.min(2,w/2),ink)
+ rect(g,-w/2,-h/2,w,h,Math.min(1.5,w/2),col)
+ if(h>=7){g.fillStyle=ink;g.fillRect(-w*.4,-h*.28,w*.8,1.4);g.fillRect(-w*.4,h*.2,w*.8,1)}
+ g.restore()
+}
+function point(lane,metres){
+ const p=current().lanes[lane+'_0']
+ for(let j=1;j<p.length;j++){
+  const [x,y]=p[j-1],dx=p[j][0]-x,dy=p[j][1]-y,len=Math.hypot(dx,dy)
+  if(len>=metres||j===p.length-1)return [x+dx*metres/len,y+dy*metres/len,Math.atan2(-dy,dx)]
+  metres-=len
+ }
+}
+function zonePoint(k){
+ let [lane,a,b]=current().locations[k]
+ return point(lane,(a+b)/2)
+}
+function showBay(idx){
+ if(tracing)traceCar()
+ if(idx===undefined&&focusBay){home();return}
+ zoneIndex=idx??0
+ focusBay=true;zoom=2.65;pan=[0,0];refresh()
+ let {w,h,X,Y}=scene[0],[x,y]=zonePoint(zoneIds[zoneIndex])
+ pan=[w*.5-X(x),h*.5-Y(y)-22];$('baybtn').textContent='Show market';refresh()
+}
+function paint(n){
+const {cache,g,w,h,X,Y,scale,mob}=scene[n],d=current(),r=d.runs[n],i=Math.floor(time),now=frame(r,i),next=frame(r,Math.min(i+1,870)),frac=time-i
+if(!cache.width||!cache.height)return;g.drawImage(cache,0,0,w,h)
+let [lot,bikes,bay,kerb,passed,exits,altC,altB,metro]=r.series[i]
+let cars=[],kx=0,ky=0
+for(let [id,[x,y,theta,kind,status]] of now){
+ const after=next.get(id)
+ if(after&&status!==2&&after[4]!==2){
+  x+=(after[0]-x)*frac;y+=(after[1]-y)*frac
+  theta+=Math.atan2(Math.sin(after[2]-theta),Math.cos(after[2]-theta))*frac
+ }
+ const f=Math.max(mob?.65:1.07,Math.min(scale*1.21,3))*(status===2?1.27:1),width=[2.66,1.53,2.4,3.1,2.9,1.2][kind]*f,len=[4.9,2.9,3.7,9.4,5.9,2.8][kind]*f
+ let a=X(x)-Math.sin(theta)*len*.45,b=Y(y)+Math.cos(theta)*len*.45
+ if(status===2){kx+=x;ky+=y}
+ cars.push([status,a,b,theta,width,len])
+}
+for(let [s,a,b,t,l,z] of cars.sort((a,b)=>a[0]-b[0])){
+ if(s===2){g.beginPath();g.arc(a,b,(mob?5:8)*Math.sqrt(zoom),0,6.29);g.fillStyle='#ff9c2744';g.fill()}
+ vehicle(g,a,b,t,l,z,s===2?'#ffb020':s?'#ff6257':'#43cb82',s===2?'#934716':s?'#8d2829':'#145438')
+}
+function bubble(x,y,s,bg,fg,tx,ty){
+ g.font='bold '+(mob?10:12)+'px "Segoe UI",Arial';let tw=g.measureText(s).width+16,hh=mob?21:25
+ let xx=Math.min(w-tw-5,Math.max(5,X(x)-tw/2)),yy=Math.min(h-hh-4,Math.max(4,Y(y)-hh/2))
+ if(X(tx)<-10||X(tx)>w+10||Y(ty)<-10||Y(ty)>h+10)return
+ g.beginPath();g.moveTo(xx+tw/2,yy+hh/2);g.lineTo(X(tx),Y(ty));g.strokeStyle=bg;g.lineWidth=1.5;g.stroke()
+ rect(g,xx,yy,tw,hh,6,bg);g.textAlign='center';g.textBaseline='middle';g.fillStyle=fg;g.fillText(s,xx+tw/2,yy+hh/2+.5)
+}
+let shut=closing&&i>=300
+let [x,y,rot]=point('side',153),p1=point('side',66),p2=point('back',48)
+let near=(x,y)=>X(x)>-6&&X(x)<w+6&&Y(y)>-6&&Y(y)<h+6
+let mini=mob||w<420
+function pin(p,dx,dy,s,colour){
+ if(!near(...p))return
+ g.beginPath();g.arc(X(p[0]),Y(p[1]),5,0,6.29);g.fillStyle=colour;g.fill();g.strokeStyle='white';g.lineWidth=1.5;g.stroke()
+ bubble(p[0]+dx/scale,p[1]+dy/scale,s,colour,'#fff',p[0],p[1])
+}
+pin(p1,site?-22:40,mini?26:45,'P1'+(mini?'':' · Trial lot'),'#134984')
+pin(p2,site?65:-66,site?-18:-42,'P2'+(mini?'':' · Trial lot'),'#365bc0')
+let levels=r.series[i].slice(9),bikeOcc=levels[3]
+if(n===1){
+ for(let [z,name] of zoneIds.entries()){
+ let [lane,start,end]=d.locations[name],slots=d.spaces[name],unit=(end-start)/slots
+ let shutHere=shut&&z===0
+ for(let j=0;j<slots;j++){
+  let [sx,sy,a]=point(lane,start+(j+.5)*unit)
+  g.save();g.translate(X(sx),Y(sy));g.rotate(a)
+  let l=Math.max(1.4,unit*scale)
+  rect(g,-l/2,Math.max(4,4.5*scale),l+.4,Math.max(6,3*scale),.3,shutHere?'#6d736c':'#007773')
+  rect(g,-l/2+.4,Math.max(5,4.5*scale+1),l-.8,Math.max(4,3*scale-2),.3,j<levels[z]?'#18cbab':'#fff')
+  g.restore()
+ }
+ const [dx,dy]=(site?[[-46,3],[-56,-26],[33,35],[48,-28]]:[[-43,38],[47,18],[-37,-37],[-37,27]])[z]
+ if(!focusBay||zoneIndex===z)pin(zonePoint(name),mini?dx*.58:dx,mini?dy*.78:dy,shutHere?'Closed':name+(mini?'':' · '+levels[z]+'/'+slots),shutHere?'#535957':z===3?'#654582':'#006d65')
+ }
+}
+if(focusBay&&n===1){
+ let key=zoneIds[zoneIndex],isBike=zoneIndex===3,slots=d.spaces[key],occupied=levels[zoneIndex]
+ const inset=Math.min(300,w-12),xx=(w-inset)/2,yy=h-72
+ rect(g,xx,yy,inset,67,9,night?'#112e2b':'#fff')
+ g.font='bold '+(mob?10:12)+'px "Segoe UI",Arial';g.textAlign='center';g.fillStyle=night?'#9aede2':'#006d65'
+ g.fillText((shut&&!zoneIndex?'Closed':key)+' · '+occupied+' / '+slots+(isBike?' bikes':' cars'),w/2,yy+16)
+ let span=(inset-16)/slots
+ for(let j=0;j<slots;j++){
+  let cx=xx+8+span*(j+.5),cy=yy+42
+  rect(g,cx-span*.46,cy-17,span*.92,34,2,j<occupied?'#99e1d1':'#e9eeea')
+  if(j<occupied)vehicle(g,cx,cy,isBike?0:Math.PI/2,isBike?Math.min(span*.52,7):Math.min(15,span*.36),isBike?22:Math.min(34,span*.73),'#088577','#103f3b')
+  else {g.fillStyle='#698375';g.font='bold 10px Arial';g.fillText(shut&&!zoneIndex?'×':'P',cx,cy+3)}
+ }
+}
+if(previous!==i||tracing){
+ $('num'+n).textContent=kerb+' in traffic lane'
+ if(tracing)trail(g,n,X,Y,mob,r,i)
+ $('bay'+n).innerHTML=n?'<b>Side bays · '+bay+'/12 cars · '+bikeOcc+'/10 bikes parked</b>':'<b>P1 and P2 only · no managed side bays</b>'
+ $('c'+n).innerHTML='<span><b>P1</b> · '+lot+' cars, '+bikes+' bikes</span><span><b>P2</b> · '+altC+' cars, '+altB+' bikes</span>'
+ if(closing)$('notice').textContent=i<300?'S1 · 4 spaces · resident access request at 6:10 PM':'S1 · no new bookings from 6:10 PM. S2 and S3 stay open.'
+}
+}
+function sampleNow(){return trackingBay?current().baySample:current().sample}
+function followBay(){if(tracing)traceCar();trackingBay=true;traceCar()}
+function traceCar(again=false){
+ if(!tracing)beforeTrace=[time,playing,$('speed').value]
+ tracing=again||!tracing
+ let d=current(),sam=sampleNow()
+ if(tracing){
+  for(let [n,r] of d.runs.entries()){
+   r.trail=[]
+   for(let tick=Math.floor(sam.entry)-300;tick<Math.ceil(sam.exits[n])-300;tick++){
+    let v=frame(r,tick).get(sam.id)
+    if(v)r.trail.push([tick,v[0],v[1]])
+   }
+  }
+  time=Math.ceil(sam.entry-300)+5;$('speed').value='8';setPlay(true)
+ }else{trackingBay=false;time=beforeTrace[0];$('speed').value=beforeTrace[2];setPlay(beforeTrace[1])}
+ $('story').hidden=!tracing;$('trace').textContent=tracing?'End trace':'Follow to P2';home()
+}
+function trail(g,n,X,Y,mob,r,i){
+ const sam=sampleNow(),t=i+300,elapsed=t-sam.starts[n],exit=sam.exits[n]
+ const color=night?'#d3a3ff':'#762fc0'
+ g.save();g.lineCap='round';g.lineJoin='round';g.beginPath()
+ let pt
+ for(let [j,x,y] of r.trail){
+   if(j>time)break
+   let u=X(x),v=Y(y);pt?g.lineTo(u,v):g.moveTo(u,v);pt=[u,v]
+ }
+ g.strokeStyle=night?'#1a1521':'#fff';g.lineWidth=mob?3.2:5.5;g.stroke()
+ g.strokeStyle=color;g.lineWidth=mob?1.8:3.2;g.stroke()
+ if(pt){
+  g.beginPath();g.arc(...pt,mob?5:7,0,Math.PI*2);g.fillStyle=color;g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke()
+ }
+ g.restore()
+ let desc={exit:'Left without parking',altCar:'Parked at P2',altBike:'Parked at P2',S1:'Parked in S1',S2:'Parked in S2',S3:'Parked in S3',kerb:'Stopped in lane',cars:'Parked at P1',bikes:'Parked at P1'}
+ $('num'+n).textContent=elapsed<0?'Before entry':t>=exit?desc[sam.dest[n]]:'Driving · '+fmt(elapsed)
+ if(n===1)$('storytext').textContent='Follow '+(sam.kind?'bike':'car')+' #'+sam.id+' in purple. Normal parking — '+desc[sam.dest[0]].toLowerCase()+'. EST Park — '+desc[sam.dest[1]].toLowerCase()+' after '+fmt(exit-sam.starts[1])+'.'
+}
+function fmt(sec){sec=Math.floor(sec);return Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')}
+function refresh(){if(!$("map0").clientWidth||!$("map0").clientHeight)return;document.querySelectorAll('#zones button').forEach((b,i)=>b.classList.toggle('active',focusBay&&i===zoneIndex));document.querySelectorAll('.map').forEach(x=>x.style.touchAction=zoom>1?'none':'pan-y');previous=-1;scene=[makeMap(0),makeMap(1)];draw()}
+function draw(){if(scene.length!==2)return;
+ paint(0);paint(1)
+ let i=Math.floor(time)
+ if(previous!==i||tracing){$('at').textContent=(site?'11:':'6:')+fmt(i+300).padStart(5,'0')+(site?' AM':' PM');$('seek').value=i;previous=i}
+}
+function setPlay(v){playing=v;$('pause').setAttribute('aria-label',v?'Pause':'Play');$('pause').innerHTML='<svg viewBox="0 0 16 16"><path d="'+(v?'M3 2h4v12H3zM10 2h4v12h-4z':'M4 1l10 7-10 7Z')+'"/></svg>'}
+function play(){if(tracing&&!playing&&time>=Math.max(...sampleNow().exits)-299)traceCar(true);else setPlay(!playing)}
+function scrub(){time=+$('seek').value;setPlay(false);draw()}
+function tick(t){if(t-last>=30){if(playing&&!document.hidden){time+=Math.min(.15,(t-last)/1000)*+$('speed').value;if(tracing&&time>=Math.max(...sampleNow().exits)-299){setPlay(false)}else if(time>=870)time=0;draw()}last=t}requestAnimationFrame(tick)}
+function zoomBy(k){zoom=Math.max(1,Math.min(3,zoom*k));refresh()}
+function home(){focusBay=false;$('baybtn').textContent='Find side bays';zoom=1;pan=[0,0];refresh()}
+function labelSwitch(){names=!names;$('labels').textContent=names?'Hide names':'Show names';refresh()}
+for(let c of document.querySelectorAll('canvas')){
+ let drag
+ c.onpointerdown=e=>{if(e.pointerType==='touch'&&zoom<=1)return;drag=[e.clientX-pan[0],e.clientY-pan[1]];c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{if(!drag)return;let clamp=(x,q)=>Math.max(-q*.65,Math.min(q*.65,x));pan=[clamp(e.clientX-drag[0],c.clientWidth*zoom),clamp(e.clientY-drag[1],c.clientHeight*zoom)];refresh()}
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{drag=null}
+}
+
+function choose(i,alt=false){
+ if(tracing)traceCar();site=i;closing=alt;let d=current();time=closing?270:530
+ d.runs.forEach(unpack)
+ $('journey').textContent=site?'Sitabuldi · Main Road':'Dharampeth · West High Court Road'
+ $('numbers').textContent='Assumed lots and trial bays · recorded visits'
+ $('runstate').hidden=!closing;$('baytrace').hidden=!d.baySample
+ setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches);home()
+}
+window.addEventListener('resize',refresh)
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&typeof e.data.site==='number')choose(e.data.site,e.data.closure)})
+new ResizeObserver(refresh).observe(document.querySelector(".maps"));new ResizeObserver(()=>parent.postMessage({height:Math.ceil(document.querySelector('.board').getBoundingClientRect().bottom)+5},location.origin)).observe(document.querySelector('.board'))
+choose(0);requestAnimationFrame(tick)
+</script></body></html>

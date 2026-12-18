@@ -1,0 +1,139 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EST Park · Nagpur parking study</title><link rel="stylesheet" href="./park.css"></head><body><main id="main" class="park">
+  <section class="intro wrap" aria-labelledby="park-title">
+    <div>
+      <div class="section-kicker"><span class="park-dot"></span> EST PARK &nbsp; / &nbsp; NAGPUR</div>
+      <h1 id="park-title">Parking, <em>planned ahead.</em></h1>
+      <p>Check where you could park your car or two-wheeler before leaving for the market.</p>
+    </div>
+    <aside aria-label="Try est Park">
+      <a class="download" href="https://estmobility.in/park/est-park.apk" download>Download Android demo ↓</a>
+      <a class="how" href="#prototype">How to use the prototype <span aria-hidden="true">↓</span></a>
+    </aside>
+  </section>
+  <section class="flow-band" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="flow-heading">
+        <div><h2 id="flow-title">Where can I park near the market?</h2>
+        <p>est Park checks both car parks in order. If they’re full, it looks for a temporary bay that fits your vehicle.</p></div>
+        <a class="jump" href="#compare">Compare results <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="switch"><button aria-pressed="true">With the app</button><button aria-pressed="false">Without the app</button></div><p id="pathnote" aria-live="polite"></p><figure class="trip" aria-label="Where est Park looks for a space, in order">
+<svg class="art-defs" aria-hidden="true" width="0" height="0"><defs>
+ <g id="sky" class="background" style="stroke:var(--faint);stroke-width:1.25"><path d="M1 63h12V42h17v11h8V30h19v8h11V19h20v21h9V28h12v21h11V37h13V24h18v29h6V41h11v22h11"/></g>
+ <g id="tree"><path d="M0 2v-27"/><path class="leaves" style="fill:var(--fill)" d="M0-36c-5 0-10 12-10 17a10 10 0 0 0 20 0c0-5-5-17-10-17Z"/><path d="M0 2v-20m0 7-4-4"/></g>
+ <g id="sedan"><path class="car-body" style="fill:var(--car,var(--fill))" d="M1 16V9l8-1 7-7h17l8 7 7 2v6Z"/><path class="glass" style="fill:var(--shade)" d="m13 8 5-5h5v5zm13 0V3h6l5 5Z"/><path d="M2 12h3m39 0h3"/><circle class="tire" style="fill:var(--tire)" cx="11" cy="16" r="3.6"/><circle class="tire" style="fill:var(--tire)" cx="38" cy="16" r="3.6"/></g>
+ <g id="scooter"><circle class="tire" style="fill:var(--tire)" cx="5" cy="0" r="4"/><circle class="tire" style="fill:var(--tire)" cx="26" cy="0" r="4"/><path class="car-body" style="fill:var(--car,var(--fill))" d="M0-3q0-7 6-8h7l1 7h5l1-11 3 1 4 10-4 1-3 3H11Q9-6 0-3Z"/><path d="M3-12h10m3-4h7l2 2m-4-2-3-4"/></g>
+ <g id="street"><path d="M3 67h174"/><path class="fine" style="stroke:var(--rail);stroke-width:1.4" d="M6 74h168" stroke-dasharray="6 5"/></g>
+ <g id="bay"><path d="M2 65h36M0 68l5-4m30 4 5-4"/><path class="body" style="fill:var(--fill)" d="M8 57v-9l4-8h17l4 8v9Z"/><rect class="glass" style="fill:var(--shade)" x="12" y="43" width="17" height="5" rx="2"/><path d="M9 58v3h3v-3m17 0v3h3v-3M8 52h5m14 0h5"/></g>
+ <g id="garage"><path class="body" style="fill:var(--fill)" d="M42 65V26h86v39"/><path class="glass" style="fill:var(--shade)" d="M38 21h94v7H38z"/><path d="M52 65V36h56v29m8-27h5m-5 6h5"/><path class="glass" style="fill:var(--shade)" d="M53 65V37h54v28Z"/><path d="M58 65V46h10m29 19V46H87"/></g>
+ <g id="mark"><path class="ticket" style="fill:var(--shine)" d="M0 0q-13-15-13-22a13 13 0 0 1 26 0Q13-15 0 0Z"/><circle class="glass" style="fill:var(--shade)" cy="-22" r="5"/></g>
+</defs></svg>
+<svg class="links" viewBox="0 0 1200 328" aria-hidden="true" preserveAspectRatio="none">
+ <defs><marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l5 3-5 3" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+ <g class="route"><path d="M170 166h74m178 0h65"/><path class="open" d="M336 99V49q0-25 25-25h715q28 0 28 28v47M576 99V50q0-26 26-26"/><path class="overflow" d="M663 166h26q16 0 16-16v-49q0-19 18-19h29m-63 84q16 0 16 16v54q0 18 18 18h29M945 82h26q18 0 18 19v49q0 16 16 16h14m-74 88h26q18 0 18-18v-54q0-16 16-16"/></g>
+ <circle class="travel-dot" r="4.5" cx="395" cy="24"/>
+ <path class="point" d="M239 161l5 5-5 5M482 161l5 5-5 5M1099 94l5 5 5-5"/>
+ <path class="point alt" d="M747 77l5 5-5 5M747 249l5 5-5 5M1014 161l5 5-5 5"/>
+</svg>
+<span class="pathtext ok">Space available</span><span class="pathtext full">Full</span><span class="pathtext both">Both full</span>
+<div class="scene depart">
+ <svg viewBox="0 0 180 80" aria-hidden="true">
+  <use href="#sky"/><use href="#street"/><use href="#tree" transform="translate(30 64) scale(.85)"/>
+  <path class="body" style="fill:var(--fill)" d="M46 64V36l25-19 25 19v28Z"/><path d="m40 38 31-25 32 25M85 23v-9h5v13"/><path class="glass" style="fill:var(--shade)" d="M65 64V45h12v19M52 42h7v9h-7zm30 0h7v9h-7z"/>
+  <use href="#mark" transform="translate(134 40) scale(.92)"/><g class="drive"><use href="#sedan" x="99" y="47"/></g>
+ </svg><div><h3>Your trip</h3><p>Pick a destination, vehicle and arrival time.</p></div>
+</div>
+<div class="scene first">
+ <svg viewBox="0 0 180 80" aria-hidden="true">
+  <use href="#sky"/><use href="#street"/><use href="#garage"/><use href="#tree" transform="translate(149 64) scale(.72)"/>
+  <path class="body" style="fill:var(--fill)" d="M31 65V34"/><rect class="sign" x="17" y="18" width="28" height="21" rx="4"/><text x="31" y="33">P1</text>
+  <use class="gold" href="#sedan" x="74" y="46"/>
+ </svg><div><h3>First car park</h3><p>Check P1 first.</p></div>
+</div>
+<div class="scene second">
+ <svg viewBox="0 0 180 80" aria-hidden="true">
+  <use href="#sky"/><use href="#street"/><use href="#tree" transform="translate(29 63) scale(.72)"/>
+  <path class="body" style="fill:var(--fill)" d="M46 66V17h82v49Z"/><path class="glass" style="fill:var(--shade)" d="M42 17h90v6H42zm0 21h90v6H42zM51 27h32v7H51zm39 0h32v7H90zm9 39V50h23v16Z"/>
+  <path d="M140 66V43"/><rect class="sign" x="127" y="28" width="28" height="21" rx="4"/><text x="141" y="43">P2</text>
+  <use href="#sedan" x="50" y="46"/><use class="gold" href="#scooter" x="111" y="62"/>
+ </svg><div><h3>Second car park</h3><p>If P1 is full, check P2.</p></div>
+</div>
+<div class="branch-title">If both are full, check a temporary bay</div>
+<div class="scene cars">
+ <svg viewBox="0 0 180 80" aria-hidden="true">
+  <use href="#sky"/><path d="M8 64V32h20m-20 5h20m-13-5v-6h7v6"/>
+  <use href="#bay" x="24"/><use href="#bay" x="65"/><path d="M105 68l5-4m32 4 5-4M105 64h41"/><use class="gold" href="#sedan" x="106" y="44"/>
+  <path class="fine" style="stroke:var(--rail);stroke-width:1.4" d="M8 74h163" stroke-dasharray="6 5"/>
+ </svg><div><h3>Car bays</h3><p>3 rows of 4 spaces.</p></div>
+</div>
+<div class="scene bikes">
+ <svg viewBox="0 0 180 80" aria-hidden="true">
+  <use href="#sky"/><use href="#street"/><path d="M25 65V32h122v33M18 32l8-8h118l11 8Z"/>
+  <use href="#scooter" x="34" y="61"/><use href="#scooter" x="71" y="61"/><use class="gold" href="#scooter" x="109" y="61"/>
+ </svg><div><h3>Two-wheeler bays</h3><p>1 row of 10 spaces.</p></div>
+</div>
+<div class="scene finish">
+ <svg viewBox="0 0 180 80" aria-hidden="true">
+  <use href="#sky"/><use href="#street"/><use href="#tree" transform="translate(152 64) scale(.84)"/>
+  <path class="body" style="fill:var(--fill)" d="M108 66V30h28v36Z"/><path class="glass" style="fill:var(--shade)" d="M104 26h36v6h-36zm10 12h16v12h-16z"/><path class="body" style="fill:var(--fill)" d="M90 65V45h9v20Z"/>
+  <path class="gate" d="M94 45 49 45v-4h45Z"/>
+  <circle class="sign" cx="65" cy="22" r="13"/><path class="tick" d="m58 22 5 5 9-10"/>
+  <use class="gold" href="#sedan" x="24" y="46"/>
+ </svg><div><h3>Hold &amp; check in</h3><p>Hold a space, then check in when you arrive.</p></div>
+</div>
+</figure>
+
+      <div class="outcomes">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><div><strong>Running late?</strong> Your hold expires two minutes after your expected arrival. If you miss check-in, someone else can use the space.</div></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><div><strong>Everything full?</strong> You’ll see that no space is available. There’s no guaranteed spot.</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="compare wrap" id="compare" aria-labelledby="compare-title">
+    <div class="section-kicker"><span class="park-dot"></span> PARKING SIMULATION</div>
+    <h2 id="compare-title">Compare parking.</h2>
+    <p>Same 186 shopping trips in each scenario. Normal parking uses the two car parks. est Park adds directions and temporary bays.</p>
+    <label for="market">Choose a market in Nagpur</label>
+    <select id="market">
+      <option value="Dharampeth">Dharampeth · 6 PM</option>
+      <option value="Sitabuldi">Sitabuldi · 11 AM</option>
+    </select>
+    <label id="closure"><input type="checkbox"> Close row S1 at 6:10 pm for resident access</label>
+<p class="hint">Watch the same arrivals on both maps. Follow a shopper to P2 or zoom in on a trial bay. Drag either map to move both.</p>
+<iframe title="Two synchronised SUMO replays" id="film" src="./replay.html" height="660"></iframe>
+<h3>Where did the shoppers go?</h3><div id="bars"></div>
+<p id="finding" aria-live="polite" aria-atomic="true"></p>
+    <table id="outcome"><caption class="park-sr">Parking outcomes and average travel times</caption>
+      <thead><tr><th scope="col">Outcome</th><th scope="col">Normal parking</th><th scope="col">With est Park</th><th scope="col">Difference</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <details class="breakdown">
+      <summary>Cars, two-wheelers and temporary bays</summary>
+      <p>These are visits over the whole simulation. A space can be used again after someone leaves. The temporary rows fit up to 12 cars and 10 two-wheelers at once.</p>
+      <table id="visits"><caption class="park-sr">Where shoppers parked, by vehicle</caption>
+        <thead><tr><th scope="col">Visits</th><th scope="col">Normal parking</th><th scope="col">With est Park</th><th scope="col">Difference</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+<section class="routing"><h3>Which entrance works better?</h3><p>At Sitabuldi, routing everyone through the main entrance slows traffic on nearby streets. We tested three ways to send eligible shoppers to P2 and the outer bays.</p><div id="routes"></div><p id="cost"></p></section>
+<details class="breakdown"><summary>What if demand or parking supply changes?</summary><p>Each row compares a separate pair of runs. A longer time on the local approach means nearby traffic paid a cost.</p><table><thead><tr><th>Test</th><th>Trips</th><th>Designated parking<br>Normal → EST</th><th>Local time<br>Normal → EST</th></tr></thead><tbody id="stress"></tbody></table></details>
+<details class="method">
+      <summary>What the simulation assumes</summary>
+      <p>We ran the same shopper arrivals and passing traffic twice for each market. In both cases drivers could use P1 or P2. Only the est Park run included guidance and removable bays. We can’t separate the benefit of guidance from the extra space in this comparison.</p>
+      <p>The locations of both car parks, available spaces and removable bays are assumptions. In Sitabuldi, all four proposed rows sit outside the Modi lanes. Their locations and permission to use them still need on-site checks.</p>
+      <p>“Parked in a designated space” includes both car parks and any temporary bays. A stop in a traffic lane counts separately. Through traffic includes all trips that weren’t shopping visits. The local approach time is an average for a subset of those trips. We calculate changes from the original times before rounding.</p>
+      <p id="caps"></p><p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL. The coloured traffic uses recorded SUMO positions at one-second intervals with interpolation. The replay shows minutes 5 to 19½. Totals include the complete run.</p><p><a href="./Sensitivity.csv" download>Download all 34 results ↓</a> &nbsp; <a href="https://github.com/estmobility/est-park">Research and source files ↗</a></p><p id="exact"></p>
+      <p>Source · est Park, Nagpur simulation, December 2026. The main comparison uses one matched pair per market. The complete study covers 17 pairs. These figures describe the model and don’t measure conditions on the street.</p>
+    </details>
+  </section>
+  <section class="wrap field"><h2>How a space becomes free again</h2><div class="cols"><div><h3>With the app</h3><p>A hold becomes a parked visit at check-in. A confirmed gate exit or the driver’s departure confirmation returns the space automatically. Walking away with a phone doesn’t count as driving away.</p></div><div><h3>Without the app</h3><p>Daily signs show a zone code, arrow, vehicle type, hours and open or full status. A coordinator records arrival and exit for walk-ins only. A sign never reserves a space.</p></div><div><h3>On the street</h3><p>The coordinator sees holds and app visits as read-only. If a resident needs access, stop new arrivals, cover the sign and let parked vehicles leave. Reopen only after a fresh check.</p></div></div><a class="how" href="./guide.pdf">Read the field and integration guide ↗</a></section>
+<section class="prototype wrap" id="prototype" aria-labelledby="try-title">
+    <div><div class="section-kicker"><span class="park-dot"></span> ANDROID 8+ &nbsp; / &nbsp; OFFLINE PROTOTYPE</div>
+      <h2 id="try-title">Try est Park.</h2></div>
+    <div><p id="app-usage">Start the guided tour to follow a Dharampeth shopper to S1. Tap <strong>Hold a space</strong>, then <strong>Check in</strong>. Use <strong>Simulate verified exit</strong> to return the space. Try <strong>Simulate no-show</strong> to watch the hold expire, or <strong>Full</strong> to see what happens when there’s no room.</p>
+    <p class="disclosure">The prototype runs offline with simulated spaces. It can’t check live availability or reserve a real space. It hasn’t been tested on a physical Android device.</p>
+    <a class="how" href="#park-title">Back to the APK download ↑</a></div>
+  </section>
+
+</main>
+<script src="./results.js"></script><script src="./park.js"></script></body></html>
