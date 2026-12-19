@@ -2,14 +2,20 @@
 
 **Can shoppers reach a space without blocking the market road?** We tested that question in two small SUMO networks. The maps show recorded traffic. The Android prototype lets you try a booking and see how someone without the app can still park.
 
-[Open the comparison](https://estmobility.in/park/) · [Android demo](https://estmobility.in/park/est-park.apk) · [Field guide](guide.pdf) · [Research log and video timestamps](RESEARCH.md) · [Reproduce the study](BUILD.md)
+## Junction 2027 · Round 1
 
-## Review the latest prototype
+**Problem 1 · Hidden Parking in Nagpur’s Side Lanes**
 
-**[Watch the film](https://estmobility.in/park/est-park.mp4)** · [Narration](narration.txt) · [English captions](captions.srt) · [Booking and coordinator diagrams](guide.pdf)
+[Watch the submitted film on Google Drive (2 min 24 sec)](https://drive.google.com/file/d/1M14QmjOCjmus1f3-Vzy526dzqjNs4Ky_/view?usp=drive_link) · [Try the live demo](https://estmobility.in/park/) · [Open the technical guide](guide.pdf)
+
+Follow a shopper from Khamla to Dharampeth. When both car parks fill up, the app offers a temporary bay and shows the walk to the shops. Drivers without the app follow removable signs and check in with a coordinator. The comparison below shows what happened to traffic in both simulated markets.
+
+## Try the prototype
+
+[Backup video (MP4)](https://estmobility.in/park/est-park.mp4) · [Narration](narration.txt) · [English captions](captions.srt) · [Video checksums and duration](movie-check.json)
 
 1. On your first visit, choose **Take a tour** or **Explore myself**. Use **Guided tour** to restart the six steps at any time. Direct links to a section bypass the welcome prompt. Try day and night, follow one car, and tap the information buttons and chart labels. The hosted page uses the existing site theme clock. The source preview includes a small independent version of that rule.
-2. In the Android demo use **test** for both fields. Select Dharampeth, 6 pm, car. Check the green space in row S1 and confirm. Preview reminders, check in and try two successive extensions. The second is refused. Simulate a gate exit to return the space.
+2. In the [Android demo](https://estmobility.in/park/est-park.apk) use **test** for both fields. Select Dharampeth, 6 pm, car. Check the green space in row S1 and confirm. Preview reminders, check in and try two successive extensions. The second is refused. Simulate a gate exit to return the space.
 3. Try 6:30 pm to see later openings. Try Sitabuldi at 11 am by bike. To test walk-ins, use Ground coordinator before confirming. A walk-in has no advance hold.
 4. Compare the fixed app examples with the separate traffic study. Notifications are in-app previews. There is no real login, push service, traffic API, sensor or live reservation. The narration uses a synthetic Indian English voice with original background music. The film uses the new app views and recorded simulation. Its illustrative distances and travel times are not trip measurements.
 
@@ -39,7 +45,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 ## Evidence
 
 - [Primary runs](Four-scenarios.csv) and [34 simulation results](Sensitivity.csv) including adverse outcomes. [Audit counts](checks.json) and [run definitions](suite.py).
-- [Study methods](RESEARCH.md), [street checklist](Street-audit.csv), [vehicle assumptions](vehicle-mix.json) and [source register](sources.csv).
+- [Reproduce the study](BUILD.md) · [Research log and video timestamps](RESEARCH.md), [street checklist](Street-audit.csv), [vehicle assumptions](vehicle-mix.json) and [source register](sources.csv).
 - [Simulation](model.py), [replay builder](render.mjs), [page](index.html), [app](app.html), [activity](ParkActivity.java) and [checksums](SHA256SUMS.txt).
 
 **Scope.** These results test a parking policy under assumed demand and supply. No on-street trial, validated parking capacities, measured prediction accuracy or official approval is claimed. The six street references are inspection candidates only. Access checks, physical clearances and resident agreement come before a pilot.
