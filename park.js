@@ -79,26 +79,12 @@ const sendTheme=()=>film.contentWindow.postMessage({theme:document.documentEleme
 document.addEventListener('est-theme-change',sendTheme)
 const steps=[
  ['.trip','Where to look','Both paths start with the car parks. If both are full, look for a signed temporary space. Only the app can hold it.'],
- ['#market','Pick a market','Choose Dharampeth in the evening or Sitabuldi in the morning. Try closing one row in Dharampeth for resident access.'],
+ ['label[for=market],#market,#closure','Pick a market','Choose Dharampeth in the evening or Sitabuldi in the morning. Try closing one row in Dharampeth for resident access.','change','#market,#closure input'],
  ['#film','Follow one shopper','The left map shows ordinary parking. The right adds guidance and trial bays. Follow a car or drag the time slider to compare the same moment.'],
  ['#bars','Read the results','Hover over a colour or tap its label to see how many people parked, stopped in traffic or left.'],
  ['#outcome','Check the trade-offs','Tap the small i beside a measure. Look at local travel time as well as the number who parked.'],
  ['#prototype','Try a booking','Download the Android demo. Use test in both boxes. Only the app lets you practise booking.']
 ]
-let current=-1,prior
-const tourBox=el('walkthrough')
-function tour(i){
- if(prior)prior.classList.remove('spot')
- current=i;dismiss()
- if(i<0||i>=steps.length){tourBox.hidden=true;current=-1;el('start').focus({preventScroll:true});return}
- let [key,title,desc]=steps[i];prior=document.querySelector(key);prior.classList.add('spot')
- tourBox.hidden=false;tourBox.innerHTML='<div class="row"><b>'+(i+1)+' / 6 · '+title+'</b><button id="closeTour">Close ×</button></div><p>'+desc+'</p><div class="row"><button id="prev" '+(i?'':'disabled')+'>← Back</button><button id="next">'+(i===5?'Finish':'Next →')+'</button></div>'
- el('closeTour').onclick=()=>tour(-1);el('prev').onclick=()=>tour(i-1);el('next').onclick=()=>tour(i+1)
- scrollBy({top:prior.getBoundingClientRect().top-26,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- el('next').focus({preventScroll:true})
-}
-el('start').onclick=()=>tour(0);document.addEventListener('keydown',e=>{if(e.key==='Escape'){dismiss();if(current>=0)tour(-1)}if(current>=0&&e.key==='ArrowRight')tour(current+1);if(current>0&&e.key==='ArrowLeft')tour(current-1)})
-
 const sync=()=>film.contentWindow.postMessage({site:+(select.value==='Sitabuldi'),closure:box.checked},location.origin)
 film.onload=()=>{sync();sendTheme()}
 window.addEventListener('message',e=>{
@@ -125,3 +111,129 @@ function update(){
 }
 select.onchange=box.onchange=update;window.addEventListener('pageshow',update);update()
 
+
+// Same first-visit prompt, step controls and spotlight as the two playgrounds.
+;(()=>{
+const $=s=>document.querySelector(s)
+const key='est.playground.intro.park'
+const title='Find parking near the market'
+const intro='See how drivers find a space with or without the app. Compare two Nagpur markets, then try a sample booking on Android.'
+const stops=()=>steps
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const make=(tag,cls,parent=document.body)=>{const el=document.createElement(tag);el.className=cls;parent.append(el);return el};
+
+el('start').onclick=()=>start(0,el('start'))
+let current,frame,origin,step,root,card,ring,scrollFrame,targets=[],restore=[],observer;
+const visible=e=>e?.getClientRects().length&&e.getBoundingClientRect().width;
+function clear(){
+ cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame);observer?.disconnect();
+ for(const el of restore)el.inert=false;
+ restore=[];root?.remove();root=null;targets=[];
+}
+function finish(returnFocus=true){
+ dismiss();clear();if(returnFocus&&visible(origin))origin.focus({preventScroll:true});
+}
+function start(i,button){
+ origin=button||$('.pt-launch');
+ try{localStorage.setItem(key,'seen')}catch{}
+ show(i);
+}
+function show(i){
+ dismiss();clear();step=i;current=stops()[i];
+ if(i>=0&&!current)return finish();
+ root=make('div','pt-layer');root.dataset.stage=i<0?'intro':'step';
+ ring=make('div','pt-ring',root);
+ card=make('section','pt-card',root);card.setAttribute('role','dialog');card.setAttribute('aria-labelledby','pt-heading');card.setAttribute('aria-describedby','pt-body');
+ const line=make('div','pt-top',card);
+ make('strong','pt-count',line).textContent=i<0?'EST Park':'Step '+(i+1)+' of '+stops().length;
+ const action=(parent,cls,label,fn)=>{const el=make('button',cls,parent);el.type='button';el.textContent=label;el.onclick=fn;return el};
+ if(i>=0){
+  const meter=make('span','pt-meter',line);meter.setAttribute('aria-hidden','true');
+  for(let j=0;j<stops().length;j++)make('i',j<=i?'lit':'',meter);
+  action(line,'pt-skip','Skip',()=>finish());
+ }
+ const heading=make('h2','',card);heading.id='pt-heading';heading.textContent=current?.[1]||title;
+ const body=make('p','',card);body.id='pt-body';body.textContent=current?.[2]||intro;
+ const buttons=make('div','pt-bottom',card);
+ if(i<0)action(buttons,'pt-back','Explore myself',()=>finish(false));
+ else if(i>0)action(buttons,'pt-back','← Back',()=>show(i-1));
+ const next=action(buttons,'pt-next',i<0?'Take a tour':i===stops().length-1?'Finish':'Next →',()=>show(i+1));
+ if(i>=0){
+  targets=[...document.querySelectorAll(current[0])].filter(visible)
+  if(!targets.length)return finish()
+ }
+ const keep=new Set([root,...targets]);
+ function isolate(parent){
+  for(const c of parent.children){
+   if(c===pop||keep.has(c)||c.inert||c.matches('script,style,link'))continue;
+   if([...keep].some(el=>c.contains(el)))isolate(c);
+   else {c.inert=true;restore.push(c)}
+  }
+ }
+ isolate(document.body);
+ next.focus({preventScroll:true});
+ if(i<0)return;
+ if(bounds().height+card.offsetHeight+48>innerHeight){
+  card.classList.add('pt-compact');
+
+ }
+ const box=bounds(),h=card.offsetHeight;
+ const room=Math.max(70,innerHeight-h-56);
+ const y=box.top+scrollY-Math.max(20,(innerHeight-h-18-Math.min(box.height,room))/2);
+ const from=scrollY,delta=Math.max(0,y)-from,begin=performance.now();
+ function move(now){
+  const t=reduced.matches?1:Math.min(1,Math.max(0,(now-begin)/370));
+  window.scrollTo({top:from+delta*t*t*(3-2*t),behavior:'instant'});
+  position();
+  if(t<1)scrollFrame=requestAnimationFrame(move);
+  else {
+   // The replay can finish loading and shift the controls during the scroll.
+   const drift=bounds().top-Math.max(20,(innerHeight-h-18-Math.min(box.height,room))/2);
+   if(Math.abs(drift)>1)window.scrollBy({top:drift,behavior:'instant'});
+   position();root.dataset.ready='true';
+  }
+ }
+ move(begin);
+ position();observer=new ResizeObserver(schedule);[card,...targets].forEach(t=>observer.observe(t));
+}
+function bounds(){
+ const r=targets.map(t=>t.getBoundingClientRect());
+ const top=Math.min(...r.map(v=>v.top)),bottom=Math.max(...r.map(v=>v.bottom));
+ return {top,bottom,height:bottom-top,left:Math.min(...r.map(v=>v.left)),right:Math.max(...r.map(v=>v.right))};
+}
+function position(){
+ if(!root||!targets.length)return;
+ const b=bounds(),w=innerWidth,h=innerHeight,c=card.offsetWidth,d=card.offsetHeight;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const left=Math.max(6,b.left-6),right=Math.min(w-6,b.right+6);
+ Object.assign(ring.style,{left:left+'px',top:b.top-6+'px',width:(right-left)+'px',height:(b.height+12)+'px'});
+ let x=(left+right-c)/2,y=b.bottom+22;
+ if(w-right>c+38){x=right+22;y=b.top+(b.height-d)/2}
+ else if(left>c+38){x=left-c-22;y=b.top+(b.height-d)/2}
+ else if(y+d>h-10&&b.top>d+32)y=b.top-d-22;
+ else if(b.height+d+44>h&&b.bottom>h-d/2)y=h-d-12;
+ card.style.left=clamp(x,12,w-c-12)+'px';card.style.top=clamp(y,12,h-d-12)+'px';
+}
+function schedule(){if(root&&targets.length){cancelAnimationFrame(frame);frame=requestAnimationFrame(position)}}
+window.addEventListener('resize',schedule);window.addEventListener('scroll',schedule,{passive:true,capture:true});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){dismiss();if(root){e.preventDefault();finish()}return}
+ if(!root||step<0||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,select,textarea,[contenteditable]'))return
+ if(e.key==='ArrowRight'){e.preventDefault();show(step+1)}
+ if(e.key==='ArrowLeft'&&step>0){e.preventDefault();show(step-1)}
+});
+function interact(e){
+ if(!root||!current||!targets.some(t=>t.contains(e.target)))return;
+ if(e.type!==current[3]||!e.target.closest(current[4]))return;
+ const prior=root;
+ requestAnimationFrame(()=>{
+  if(root!==prior)return;
+
+  show(step+1);
+ });
+}
+document.addEventListener('change',interact);document.addEventListener('click',interact);
+let seen=false;try{seen=!!localStorage.getItem(key)}catch{}
+if(!seen&&!location.hash)start(-1);
+
+})()
