@@ -274,7 +274,7 @@ function choose(i,alt=false){
  setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches);home()
 }
 window.addEventListener('resize',refresh)
-window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&typeof e.data.site==='number')choose(e.data.site,e.data.closure)})
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data.theme){night=e.data.theme==="night";document.body.classList.toggle("night",night);refresh();return}if(e.origin===location.origin&&e.source===parent&&typeof e.data.site==='number')choose(e.data.site,e.data.closure)})
 new ResizeObserver(refresh).observe(document.querySelector(".maps"));new ResizeObserver(()=>parent.postMessage({height:Math.ceil(document.querySelector('.board').getBoundingClientRect().bottom)+5},location.origin)).observe(document.querySelector('.board'))
 choose(0);requestAnimationFrame(tick)
 </script></body></html>

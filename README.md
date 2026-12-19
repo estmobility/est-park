@@ -4,6 +4,15 @@
 
 [Open the comparison](https://estmobility.in/park/) · [Android demo](https://estmobility.in/park/est-park.apk) · [Field guide](guide.pdf) · [Research log and video timestamps](RESEARCH.md) · [Reproduce the study](BUILD.md)
 
+## Review the latest prototype
+
+**[Watch the film](https://estmobility.in/park/est-park.mp4)** · [Narration](narration.txt) · [English captions](captions.srt) · [Booking and coordinator diagrams](guide.pdf)
+
+1. Take the six-step website tour. Try day and night, follow one car, and tap the information buttons and chart labels. The hosted page uses the existing site theme clock. The source preview includes a small independent version of that rule.
+2. In the Android demo use **test** for both fields. Select Dharampeth, 6 pm, car. Check the green space in row S1 and confirm. Preview reminders, check in and try two successive extensions. The second is refused. Simulate a gate exit to return the space.
+3. Try 6:30 pm to see later openings. Try Sitabuldi at 11 am by bike. To test walk-ins, use Ground coordinator before confirming. A walk-in has no advance hold.
+4. Compare the fixed app examples with the separate traffic study. Notifications are in-app previews. There is no real login, push service, traffic API, sensor or live reservation. The narration uses a synthetic Indian English voice with original background music. The film uses the new app views and recorded simulation. Its illustrative distances and travel times are not trip measurements.
+
 ## One market, two ways to park
 
 With the app, check the main lot (P1), the alternative (P2), then a suitable temporary row. Hold a space until two minutes after the expected arrival. Check in. A verified exit returns the space. With no app, follow removable signs and check in with a coordinator on arrival. Walk-ins have no advance hold. The app is an offline exercise. No sign, lot, inventory count or permission is live.

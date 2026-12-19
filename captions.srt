@@ -1,0 +1,119 @@
+1
+00:00:00,180 --> 00:00:03,601
+Hey everyone! Meet EST Park.
+
+2
+00:00:03,601 --> 00:00:08,490
+Less time searching. More time shopping.
+
+3
+00:00:08,930 --> 00:00:12,656
+You're leaving Khamla for an evening in Dharampeth.
+
+4
+00:00:12,656 --> 00:00:14,702
+You know where you're going.
+
+5
+00:00:14,702 --> 00:00:16,456
+But where will you park?
+
+6
+00:00:16,896 --> 00:00:20,810
+Sign in, choose your destination, and tell us when you'll
+
+7
+00:00:20,810 --> 00:00:22,390
+arrive, by car or bike.
+
+8
+00:00:22,830 --> 00:00:27,420
+Both car parks are full. So the app finds the nearest suitable
+
+9
+00:00:27,420 --> 00:00:31,862
+temporary bay. Space three, just a four-minute walk from the
+
+10
+00:00:31,862 --> 00:00:32,973
+shops.
+
+11
+00:00:33,413 --> 00:00:35,613
+Nothing free at six thirty?
+
+12
+00:00:35,613 --> 00:00:38,221
+Pick a later time, then confirm.
+
+13
+00:00:38,221 --> 00:00:41,073
+A reminder tells you when to leave.
+
+14
+00:00:41,513 --> 00:00:44,627
+No app? No worries! Follow the signs.
+
+15
+00:00:44,627 --> 00:00:49,760
+A coordinator checks you in when you arrive, and records when
+
+16
+00:00:49,760 --> 00:00:51,023
+you leave.
+
+17
+00:00:51,463 --> 00:00:56,289
+These bays can move. We’d check road width, protect entrances
+
+18
+00:00:56,289 --> 00:00:58,425
+and leave room for traffic.
+
+19
+00:00:58,425 --> 00:01:01,906
+If residents need access, the row can close.
+
+20
+00:01:02,346 --> 00:01:06,661
+Running late? You have two extra minutes to check in.
+
+21
+00:01:06,661 --> 00:01:09,673
+After that, the space opens up again.
+
+22
+00:01:09,673 --> 00:01:13,906
+Traffic updates could help adjust that grace period.
+
+23
+00:01:14,346 --> 00:01:18,683
+Time to head back? If there's room, extend your stay.
+
+24
+00:01:18,683 --> 00:01:23,756
+Otherwise, leave on time so the next driver has a clear space.
+
+25
+00:01:24,196 --> 00:01:28,506
+Once your exit is confirmed, the space becomes available again.
+
+26
+00:01:28,946 --> 00:01:33,489
+In our Nagpur simulations, 38 more shoppers found designated
+
+27
+00:01:33,489 --> 00:01:37,123
+parking in Dharampeth, and 45 more in Sitabuldi.
+
+28
+00:01:37,563 --> 00:01:44,252
+Thank you for watching. Try the demo and explore our technical
+
+29
+00:01:44,252 --> 00:01:47,489
+guide at estmobility.in/park/.
+
+30
+00:01:47,489 --> 00:01:49,323
+Better in motion.
