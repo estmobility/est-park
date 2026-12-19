@@ -1,119 +1,191 @@
 1
-00:00:00,180 --> 00:00:03,601
+00:00:00,160 --> 00:00:02,644
 Hey everyone! Meet EST Park.
 
 2
-00:00:03,601 --> 00:00:08,490
-Less time searching. More time shopping.
+00:00:02,644 --> 00:00:06,193
+Less time searching, more time shopping.
 
 3
-00:00:08,930 --> 00:00:12,656
-You're leaving Khamla for an evening in Dharampeth.
+00:00:06,543 --> 00:00:10,446
+Imagine you're heading from Khamla to Dharampeth for an evening of
 
 4
-00:00:12,656 --> 00:00:14,702
-You know where you're going.
+00:00:10,446 --> 00:00:12,693
+shopping. You know where you're going.
 
 5
-00:00:14,702 --> 00:00:16,456
+00:00:13,043 --> 00:00:14,548
 But where will you park?
 
 6
-00:00:16,896 --> 00:00:20,810
-Sign in, choose your destination, and tell us when you'll
+00:00:14,548 --> 00:00:17,493
+Another lap, and you're back where you started.
 
 7
-00:00:20,810 --> 00:00:22,390
-arrive, by car or bike.
+00:00:17,843 --> 00:00:19,861
+Let's go back to Khamla.
 
 8
-00:00:22,830 --> 00:00:27,420
-Both car parks are full. So the app finds the nearest suitable
+00:00:19,861 --> 00:00:23,477
+This time, before you leave, open EST Park.
 
 9
-00:00:27,420 --> 00:00:31,862
-temporary bay. Space three, just a four-minute walk from the
+00:00:23,827 --> 00:00:26,011
+Choose Dharampeth, your vehicle,
 
 10
-00:00:31,862 --> 00:00:32,973
-shops.
+00:00:26,011 --> 00:00:27,513
+and your arrival time.
 
 11
-00:00:33,413 --> 00:00:35,613
-Nothing free at six thirty?
+00:00:27,513 --> 00:00:30,243
+Let's take the car and get there by six.
 
 12
-00:00:35,613 --> 00:00:38,221
-Pick a later time, then confirm.
+00:00:30,593 --> 00:00:33,657
+The app checks the nearest car park first.
 
 13
-00:00:38,221 --> 00:00:41,073
-A reminder tells you when to leave.
+00:00:33,657 --> 00:00:36,210
+It's full. The next one's full too.
 
 14
-00:00:41,513 --> 00:00:44,627
-No app? No worries! Follow the signs.
+00:00:36,560 --> 00:00:39,077
+Now look just around the corner.
 
 15
-00:00:44,627 --> 00:00:49,760
-A coordinator checks you in when you arrive, and records when
+00:00:39,077 --> 00:00:43,089
+There's a temporary bay on an approved side street.
 
 16
-00:00:49,760 --> 00:00:51,023
-you leave.
+00:00:43,089 --> 00:00:44,427
+Row S1, space 03.
 
 17
-00:00:51,463 --> 00:00:56,289
-These bays can move. We’d check road width, protect entrances
+00:00:44,777 --> 00:00:47,297
+Four minutes on foot to the shops.
 
 18
-00:00:56,289 --> 00:00:58,425
-and leave room for traffic.
+00:00:47,297 --> 00:00:48,260
+That works!
 
 19
-00:00:58,425 --> 00:01:01,906
-If residents need access, the row can close.
+00:00:48,610 --> 00:00:52,028
+Everything full? See when the next space opens,
 
 20
-00:01:02,346 --> 00:01:06,661
-Running late? You have two extra minutes to check in.
+00:00:52,028 --> 00:00:53,410
+and plan around it.
 
 21
-00:01:06,661 --> 00:01:09,673
-After that, the space opens up again.
+00:00:53,760 --> 00:00:57,374
+For our six o'clock visit, let's confirm space three.
 
 22
-00:01:09,673 --> 00:01:13,906
-Traffic updates could help adjust that grace period.
+00:00:57,374 --> 00:01:00,443
+We'll get a reminder when it's time to leave.
 
 23
-00:01:14,346 --> 00:01:18,683
-Time to head back? If there's room, extend your stay.
+00:01:00,793 --> 00:01:03,643
+But wait. What if I don't have the app?
 
 24
-00:01:18,683 --> 00:01:23,756
-Otherwise, leave on time so the next driver has a clear space.
+00:01:03,993 --> 00:01:06,199
+No worries! Follow the signs.
 
 25
-00:01:24,196 --> 00:01:28,506
-Once your exit is confirmed, the space becomes available again.
+00:01:06,199 --> 00:01:09,926
+A coordinator records your arrival and departure.
 
 26
-00:01:28,946 --> 00:01:33,489
-In our Nagpur simulations, 38 more shoppers found designated
+00:01:09,926 --> 00:01:12,360
+Walk-ins park as spaces open up.
 
 27
-00:01:33,489 --> 00:01:37,123
-parking in Dharampeth, and 45 more in Sitabuldi.
+00:01:12,710 --> 00:01:15,621
+These signs are temporary, and here's why.
 
 28
-00:01:37,563 --> 00:01:44,252
-Thank you for watching. Try the demo and explore our technical
+00:01:15,621 --> 00:01:17,423
+Some lanes are too narrow.
 
 29
-00:01:44,252 --> 00:01:47,489
-guide at estmobility.in/park/.
+00:01:17,423 --> 00:01:21,027
+Others have driveways that residents need every day.
 
 30
-00:01:47,489 --> 00:01:49,323
+00:01:21,377 --> 00:01:24,951
+We'd check the width and leave room for traffic to pass.
+
+31
+00:01:24,951 --> 00:01:29,227
+If neighbours need access, we can close the row and move the signs.
+
+32
+00:01:29,577 --> 00:01:31,657
+Our shopper's stuck in traffic.
+
+33
+00:01:31,657 --> 00:01:34,810
+Don't worry, there's a two minute grace period.
+
+34
+00:01:35,160 --> 00:01:38,051
+Traffic updates could give you a little longer.
+
+35
+00:01:38,051 --> 00:01:41,127
+If you miss check-in, someone else gets the space.
+
+36
+00:01:41,477 --> 00:01:44,457
+We made it! Check in, park in space three,
+
+37
+00:01:44,457 --> 00:01:46,443
+and you're off to the shops.
+
+38
+00:01:46,793 --> 00:01:49,954
+Still shopping when the return reminder pops up?
+
+39
+00:01:49,954 --> 00:01:52,193
+If there's room, extend your stay.
+
+40
+00:01:52,543 --> 00:01:54,541
+Otherwise, head back on time.
+
+41
+00:01:54,541 --> 00:01:57,986
+A small buffer keeps the next driver from waiting.
+
+42
+00:01:57,986 --> 00:02:02,327
+When your exit is confirmed, the space becomes available again.
+
+43
+00:02:02,677 --> 00:02:07,719
+In our Nagpur simulations, 38 more shoppers found designated parking
+
+44
+00:02:07,719 --> 00:02:10,685
+in Dharampeth, and 45 more in Sitabuldi.
+
+45
+00:02:10,685 --> 00:02:13,577
+Fewer drivers stopped in traffic lanes.
+
+46
+00:02:13,927 --> 00:02:15,767
+Thank you for watching.
+
+47
+00:02:15,767 --> 00:02:20,967
+Explore the demo and our technical guide at estmobility.in/park/.
+
+48
+00:02:20,967 --> 00:02:22,327
 Better in motion.

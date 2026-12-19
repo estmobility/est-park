@@ -1,1 +1,30 @@
-{"seconds": 109.58, "frames": 6575, "dimensions": [1920, 1080], "fps": 60.0, "audio": "aac", "peak": 0.9417759776115417, "sourceBytes": 12210087, "webBytes": 12210087}
+{
+  "web": {
+    "seconds": 143.66,
+    "frames": 4310,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "audio": "aac",
+    "peak": 0.6789385676383972,
+    "captions": 48,
+    "bytes": 23427205,
+    "sha256": "69dc2c0cc77e838dfd63b0a416005c4a4f2091f3bc3be651e42d5b8c2bca0257"
+  },
+  "master": {
+    "seconds": 143.66,
+    "frames": 8620,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "audio": "aac",
+    "peak": 0.6737216711044312,
+    "captions": 48,
+    "bytes": 74065432,
+    "sha256": "10194c586262e2f7fb51ac13b1c6a09be4d0d813b76779fdff0655701754e54a"
+  }
+}

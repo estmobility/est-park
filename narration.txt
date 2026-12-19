@@ -1,23 +1,41 @@
-Hey everyone! Meet E S T Park. Less time searching. More time shopping.
+Hey everyone! Meet EST Park. Less time searching, more time shopping.
 
-You're leaving Khamla for an evening in Dharampeth. You know where you're going. But where will you park?
+Imagine you're heading from Khamla to Dharampeth for an evening of shopping. You know where you're going.
 
-Sign in, choose your destination, and tell us when you'll arrive, by car or bike.
+But where will you park? Another lap, and you're back where you started.
 
-Both car parks are full. So the app finds the nearest suitable temporary bay. Space three, just a four minute walk from the shops.
+Let's go back to Khamla. This time, before you leave, open EST Park.
 
-Nothing free at six thirty? Pick a later time, then confirm. A reminder tells you when to leave.
+Choose Dharampeth, your vehicle, and your arrival time. Let's take the car and get there by six.
 
-No app? No worries! Follow the signs. A coordinator checks you in when you arrive, and records when you leave.
+The app checks the nearest car park first. It's full. The next one's full too.
 
-These bays can move. We’d check road width, protect entrances and leave room for traffic. If residents need access, the row can close.
+Now look just around the corner. There's a temporary bay on an approved side street. Row S one, space three.
 
-Running late? You have two extra minutes to check in. After that, the space opens up again. Traffic updates could help adjust that grace period.
+Four minutes on foot to the shops. That works!
 
-Time to head back? If there's room, extend your stay. Otherwise, leave on time so the next driver has a clear space.
+Everything full? See when the next space opens, and plan around it.
 
-Once your exit is confirmed, the space becomes available again.
+For our six o'clock visit, let's confirm space three. We'll get a reminder when it's time to leave.
 
-In our Nagpur simulations, thirty eight more shoppers found designated parking in Dharampeth, and forty five more in Sitabuldi.
+But wait. What if I don't have the app?
 
-Thank you for watching. Try the demo and explore our technical guide at E S T mobility dot in, slash park. Better in motion.
+No worries! Follow the signs. A coordinator records your arrival and departure. Walk-ins park as spaces open up.
+
+These signs are temporary, and here's why. Some lanes are too narrow. Others have driveways that residents need every day.
+
+We'd check the width and leave room for traffic to pass. If neighbours need access, we can close the row and move the signs.
+
+Our shopper's stuck in traffic. Don't worry, there's a two minute grace period.
+
+Traffic updates could give you a little longer. If you miss check-in, someone else gets the space.
+
+We made it! Check in, park in space three, and you're off to the shops.
+
+Still shopping when the return reminder pops up? If there's room, extend your stay.
+
+Otherwise, head back on time. A small buffer keeps the next driver from waiting. When your exit is confirmed, the space becomes available again.
+
+In our Nagpur simulations, thirty-eight more shoppers found designated parking in Dharampeth, and forty-five more in Sitabuldi. Fewer drivers stopped in traffic lanes.
+
+Thank you for watching. Explore the demo and our technical guide at EST mobility dot in, slash park. Better in motion.
